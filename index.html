@@ -415,6 +415,22 @@
     .spinner { width: 36px; height: 36px; border: 4px solid #e0e7ff; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    .games-loading-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 46px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--sub);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -484,8 +500,8 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">🎯 대여 가능 게임</div>
-          <div class="stat-value"><span id="homeAvailableGames">0</span>종</div>
-          <div class="stat-desc">전체 <span id="homeTotalGames">0</span>종</div>
+          <div class="stat-value"><span id="homeAvailableGames">-</span>종</div>
+          <div class="stat-desc">전체 <span id="homeTotalGames">-</span>종</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">⏰ 이용 및 반납</div>
@@ -505,7 +521,12 @@
         <h2 class="section-title">🎲 보드게임 선택 및 예약</h2>
         <button class="btn btn-soft btn-sm" data-tab="games">전체 목록 →</button>
       </div>
-      <div id="homeGamesGrid" class="games-grid"></div>
+      <div id="homeGamesGrid" class="games-grid">
+        <div class="games-loading-box">
+          <div class="spinner"></div>
+          <div>보드게임을 불러오는 중...</div>
+        </div>
+      </div>
     </section>
 
     <!-- ② 보드게임 목록 -->
@@ -526,7 +547,12 @@
           <option value="available">예약 가능만</option>
         </select>
       </div>
-      <div id="gamesListGrid" class="games-grid"></div>
+      <div id="gamesListGrid" class="games-grid">
+        <div class="games-loading-box">
+          <div class="spinner"></div>
+          <div>보드게임을 불러오는 중...</div>
+        </div>
+      </div>
     </section>
 
     <!-- ③ 예약 확인 -->
@@ -808,10 +834,15 @@
             </label>
             <label class="checklist-item">
               <input type="checkbox" class="modal-rule-chk" />
+              <span>당일 <strong id="mChkReturn">13:25</strong>까지 <strong id="mChkLocation">지정된 보드게임 반납함</strong>에 반납하겠습니다.</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="modal-rule-chk" />
               <span>구성품 분실 및 훼손이 발생하지 않도록 주의하겠습니다.</span>
             </label>
           </div>
         </div>
+
         <button type="submit" id="btnModalReserve" class="btn btn-primary full-width" style="padding:12px;" disabled>
           날짜 선택 및 주의사항 체크 후 예약
         </button>
@@ -896,7 +927,7 @@
   <script>
     (() => {
       const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyr8uclMl0Wfg0VqCeTW0fSN2acEYxhg3yrUGXSkITnqn78jyY836Mbr3leNBRCv9No1g/exec';
-      const CACHE_KEY = 'bg_initial_cache_v5';
+      const CACHE_KEY = 'bg_initial_cache_v6';
       const MAX_CLASS_BY_GRADE = { '1': 5, '2': 6, '3': 7 };
 
       const $ = (id) => document.getElementById(id);
@@ -907,6 +938,7 @@
         config: null,
         games: [],
         dates: [],
+        isGamesLoading: true,
         modalGame: null,
         modalCalDays: [],
         modalCalYear: new Date().getFullYear(),
@@ -1008,23 +1040,48 @@
         $('mChkLocation').textContent = loc;
       }
 
+      const GAMES_LOADING_HTML = `
+        <div class="games-loading-box">
+          <div class="spinner"></div>
+          <div>보드게임을 불러오는 중...</div>
+        </div>`;
+
       async function initApp() {
-        let hasCache = false;
+        state.isGamesLoading = true;
+        $('homeGamesGrid').innerHTML = GAMES_LOADING_HTML;
+        $('gamesListGrid').innerHTML = GAMES_LOADING_HTML;
+
         try {
           const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-          if (cached?.config && cached?.games && cached?.dates) {
-            Object.assign(state, { config: cached.config, games: cached.games, dates: cached.dates });
+          if (cached?.config && Array.isArray(cached?.games) && cached.games.length > 0) {
+            Object.assign(state, {
+              config: cached.config,
+              games: cached.games,
+              dates: cached.dates || [],
+              isGamesLoading: false
+            });
             applyConfigToUI();
             renderHome();
             renderGamesList();
-            hasCache = true;
           }
         } catch (e) {}
 
         try {
-          const initData = await callApi('getInitialData', [], { silent: hasCache, loadingText: '데이터를 불러오는 중...' });
-          Object.assign(state, { config: initData.config, games: initData.games || [], dates: initData.dates || [] });
-          try { localStorage.setItem(CACHE_KEY, JSON.stringify(initData)); } catch (e) {}
+          const initData = await callApi('getInitialData', [], { silent: true });
+          const fetchedGames = Array.isArray(initData?.games) ? initData.games : [];
+
+          Object.assign(state, {
+            config: initData.config,
+            games: fetchedGames,
+            dates: initData.dates || [],
+            isGamesLoading: false
+          });
+
+          if (fetchedGames.length > 0) {
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify(initData)); } catch (e) {}
+          } else {
+            localStorage.removeItem(CACHE_KEY);
+          }
 
           applyConfigToUI();
           renderHome();
@@ -1038,7 +1095,11 @@
               })
               .catch(() => { state.adminKey = ''; sessionStorage.removeItem('bg_admin_key'); });
           }
-        } catch (e) {}
+        } catch (e) {
+          state.isGamesLoading = false;
+          renderHome();
+          renderGamesList();
+        }
       }
 
       /* ---------- ① 홈 & ② 보드게임 목록 ---------- */
@@ -1069,6 +1130,11 @@
       }
 
       function renderHome() {
+        if (state.isGamesLoading) {
+          $('homeGamesGrid').innerHTML = GAMES_LOADING_HTML;
+          return;
+        }
+
         $('homeTotalGames').textContent = state.games.length;
         $('homeAvailableGames').textContent = state.games.filter(g => g.available && g.quantity > 0).length;
 
@@ -1089,6 +1155,11 @@
       }
 
       function renderGamesList() {
+        if (state.isGamesLoading) {
+          $('gamesListGrid').innerHTML = GAMES_LOADING_HTML;
+          return;
+        }
+
         const kw = $('gameSearchInput').value.trim().toLowerCase();
         const pf = $('gamePlayersFilter').value;
         const af = $('gameAvailFilter').value;
@@ -1383,9 +1454,11 @@
 
       async function reloadGamesData(silent = false) {
         state.games = await callApi('listGames', [], { silent }) || [];
+        state.isGamesLoading = false;
         try {
-          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-          if (cached) { cached.games = state.games; localStorage.setItem(CACHE_KEY, JSON.stringify(cached)); }
+          if (state.games.length > 0 && state.config) {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ config: state.config, games: state.games, dates: state.dates }));
+          }
         } catch (e) {}
         renderHome();
         renderGamesList();
