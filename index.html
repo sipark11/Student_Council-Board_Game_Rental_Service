@@ -19,7 +19,7 @@
       --rose: #ef4444;
       --rose-bg: #fef2f2;
       --text: #1e293b;
-      --sub: #64748c;
+      --sub: #64748b;
       --border: #e2e8f0;
       --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
       --shadow-md: 0 8px 24px rgba(91, 110, 245, 0.08);
@@ -358,6 +358,16 @@
     tr:last-child td { border-bottom: none; }
     .action-group { display: flex; flex-wrap: wrap; gap: 5px; }
 
+    .time-setting-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      background: var(--bg);
+      padding: 14px;
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+    }
+
     .weekday-checks { display: flex; flex-wrap: wrap; gap: 8px; }
     .weekday-chip { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
     .schedule-dates-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-top: 10px; }
@@ -464,7 +474,7 @@
       </div>
 
       <div class="rules-strip">
-        <span>📝 예약 마감: <strong id="ruleDeadline">08:35</strong>까지</span>
+        <span>📝 예약 마감: <strong id="ruleDeadline">당일 08:35</strong>까지</span>
         <span>🌅 대여: <strong id="ruleRentalTime">08:00 ~ 08:40</strong></span>
         <span>🍱 이용: <strong>점심시간 교실</strong></span>
         <span>📥 반납: <strong id="ruleReturnTime">13:25</strong>까지 (<span id="ruleReturnLocation">지정된 보드게임 반납함</span>)</span>
@@ -554,7 +564,7 @@
           <button class="subtab-btn" data-sub="rentals">🔄 대여/반납 & 구성품</button>
           <button class="subtab-btn" data-sub="overdue">🚨 미반납 내역</button>
           <button class="subtab-btn" data-sub="games">🎲 보드게임/재고</button>
-          <button class="subtab-btn" data-sub="schedule">📅 예약 가능 날짜 설정</button>
+          <button class="subtab-btn" data-sub="schedule">📅 시간 및 날짜 설정</button>
         </div>
 
         <div id="admin-sub-reservations" class="admin-sub">
@@ -635,21 +645,46 @@
         </div>
 
         <div id="admin-sub-schedule" class="admin-sub" style="display:none;">
-          <div class="card" style="max-width:740px;">
-            <h3 style="font-size:1.05rem; margin-bottom:14px;">📅 예약 운영 날짜 및 마감 시각 설정</h3>
+          <div class="card" style="max-width:780px;">
+            <h3 style="font-size:1.08rem; margin-bottom:16px;">⏰ 이용 시간 및 예약 가능 날짜 설정</h3>
+
             <div class="form-group">
-              <label class="form-label">예약 마감 기준 및 시각</label>
-              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-                <select id="schedOffsetDays" class="select">
-                  <option value="0">대여일 당일</option>
-                  <option value="-1">대여일 전날</option>
-                </select>
-                <input type="time" id="schedDeadlineTime" class="input" value="08:35" />
-                <span style="font-size:0.86rem; color:var(--sub);">까지 예약 가능</span>
+              <label class="form-label">1. 예약 마감 · 대여 · 반납 시간 설정 (홈 화면에 즉시 반영)</label>
+              <div class="time-setting-grid">
+                <div>
+                  <div style="font-size:0.8rem; color:var(--sub); font-weight:700; margin-bottom:5px;">📝 예약 마감 기준 및 시각</div>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <select id="schedOffsetDays" class="select" style="flex:1;">
+                      <option value="0">대여일 당일</option>
+                      <option value="-1">대여일 전날</option>
+                    </select>
+                    <input type="time" id="schedDeadlineTime" class="input" value="08:35" />
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size:0.8rem; color:var(--sub); font-weight:700; margin-bottom:5px;">🌅 대여 시간 (시작 ~ 종료)</div>
+                  <div style="display:flex; gap:6px; align-items:center;">
+                    <input type="time" id="schedRentalStart" class="input" style="flex:1;" value="08:00" />
+                    <span style="font-weight:700; color:var(--sub);">~</span>
+                    <input type="time" id="schedRentalEnd" class="input" style="flex:1;" value="08:40" />
+                  </div>
+                </div>
+
+                <div>
+                  <div style="font-size:0.8rem; color:var(--sub); font-weight:700; margin-bottom:5px;">📥 반납 마감 시각</div>
+                  <input type="time" id="schedReturnDeadline" class="input full-width" value="13:25" />
+                </div>
+
+                <div>
+                  <div style="font-size:0.8rem; color:var(--sub); font-weight:700; margin-bottom:5px;">📍 반납 장소</div>
+                  <input type="text" id="schedReturnLocation" class="input full-width" maxlength="100" placeholder="예: 지정된 보드게임 반납함" />
+                </div>
               </div>
             </div>
+
             <div class="form-group">
-              <label class="form-label">운영 요일 선택</label>
+              <label class="form-label">2. 운영 요일 선택</label>
               <div class="weekday-checks" id="schedWeekdaysBox">
                 <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="1" /> 월</label>
                 <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="2" /> 화</label>
@@ -660,12 +695,14 @@
                 <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="0" /> 일</label>
               </div>
             </div>
+
             <div class="form-group">
-              <label class="form-label">날짜별 개별 개방/차단 (클릭하여 전환)</label>
+              <label class="form-label">3. 날짜별 개별 개방/차단 (클릭하여 전환)</label>
               <div id="schedDatesGrid" class="schedule-dates-grid"></div>
             </div>
+
             <div style="display:flex; justify-content:flex-end; margin-top:16px;">
-              <button type="button" class="btn btn-secondary" id="btnSaveSchedule">날짜 설정 저장</button>
+              <button type="button" class="btn btn-secondary" id="btnSaveSchedule">시간 및 날짜 설정 저장</button>
             </div>
           </div>
         </div>
@@ -730,10 +767,6 @@
         <div class="form-group">
           <label class="form-label">3. 주의사항 확인</label>
           <div class="checklist-box" id="modalChecklistBox">
-            <label class="checklist-item">
-              <input type="checkbox" class="modal-rule-chk" />
-              <span>예약 마감(<strong id="mChkDeadline">08:35</strong>) 및 당일 취소 불가를 확인했습니다.</span>
-            </label>
             <label class="checklist-item">
               <input type="checkbox" class="modal-rule-chk" />
               <span>당일 <strong id="mChkReturn">13:25</strong>까지 <strong id="mChkLocation">지정된 보드게임 반납함</strong>에 반납하겠습니다.</span>
@@ -829,7 +862,7 @@
   <script>
     (() => {
       const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyr8uclMl0Wfg0VqCeTW0fSN2acEYxhg3yrUGXSkITnqn78jyY836Mbr3leNBRCv9No1g/exec';
-      const CACHE_KEY = 'bg_initial_cache_v3';
+      const CACHE_KEY = 'bg_initial_cache_v4';
       const MAX_CLASS_BY_GRADE = { '1': 5, '2': 6, '3': 7 };
 
       const $ = (id) => document.getElementById(id);
@@ -935,7 +968,6 @@
         $('ruleRentalTime').textContent = `${c.rentalStartTime} ~ ${c.rentalEndTime}`;
         $('ruleReturnTime').textContent = c.returnDeadlineTime;
         $('ruleReturnLocation').textContent = loc;
-        $('mChkDeadline').textContent = `${offsetLabel} ${c.reservationDeadlineTime}`;
         $('mChkReturn').textContent = c.returnDeadlineTime;
         $('mChkLocation').textContent = loc;
       }
@@ -1368,8 +1400,14 @@
           const data = await callApi('adminGetScheduleSettings', [state.adminKey], { silent });
           state.scheduleData = data;
           state.scheduleHolidaysSet = new Set(data.holidays || []);
+
           $('schedOffsetDays').value = String(data.deadlineOffsetDays);
           $('schedDeadlineTime').value = data.reservationDeadlineTime || '08:35';
+          $('schedRentalStart').value = data.rentalStartTime || '08:00';
+          $('schedRentalEnd').value = data.rentalEndTime || '08:40';
+          $('schedReturnDeadline').value = data.returnDeadlineTime || '13:25';
+          $('schedReturnLocation').value = data.returnLocation || '지정된 보드게임 반납함';
+
           const allowed = new Set(data.allowedWeekdays || [1, 2, 3, 4, 5]);
           $$('.sched-wd').forEach(chk => { chk.checked = allowed.has(Number(chk.value)); });
           renderScheduleDatesGrid();
@@ -1389,7 +1427,6 @@
       document.addEventListener('DOMContentLoaded', () => {
         initApp();
 
-        // 네비게이션 및 탭 전환
         document.body.addEventListener('click', async (e) => {
           const tabEl = e.target.closest('[data-tab]');
           if (tabEl) return switchTab(tabEl.dataset.tab);
@@ -1399,11 +1436,9 @@
 
           if (e.target.classList.contains('modal-backdrop')) return closeModal(e.target.id);
 
-          // 보드게임 카드 클릭 -> 달력 모달 열기
           const gameCard = e.target.closest('[data-game-id]');
           if (gameCard) return openGameReserveModal(gameCard.dataset.gameId);
 
-          // 모달 달력 월 이동 및 날짜 선택
           const calMove = e.target.closest('[data-cal-move]');
           if (calMove) {
             state.modalCalMonth += Number(calMove.dataset.calMove);
@@ -1423,7 +1458,6 @@
             return updateModalSubmitBtn();
           }
 
-          // 내 예약 취소
           const cancelBtn = e.target.closest('[data-cancel-res]');
           if (cancelBtn) {
             if (!confirm('예약을 취소하시겠습니까?')) return;
@@ -1432,7 +1466,6 @@
             return lookupMyReservations();
           }
 
-          // 관리자 서브탭
           const subBtn = e.target.closest('[data-sub]');
           if (subBtn) {
             const sub = subBtn.dataset.sub;
@@ -1442,7 +1475,6 @@
             return;
           }
 
-          // 관리자 예약 상태 변경
           const resAct = e.target.closest('[data-res-act]');
           if (resAct) {
             const { resAct: act, id } = resAct.dataset;
@@ -1463,7 +1495,6 @@
             }
           }
 
-          // 반납 처리
           const checkinBtn = e.target.closest('[data-checkin]');
           if (checkinBtn) {
             if (!confirm('반납 완료 처리할까요?')) return;
@@ -1471,7 +1502,6 @@
             return refreshAdminAll();
           }
 
-          // 구성품 기록 모달 열기
           const condBtn = e.target.closest('[data-open-cond]');
           if (condBtn) {
             const r = state.adminRentals.find(item => item.rentalId === condBtn.dataset.openCond);
@@ -1483,7 +1513,6 @@
             return openModal('condModal');
           }
 
-          // 관리자 게임 재고/상태/수정/삭제
           const stockBtn = e.target.closest('[data-stock-id]');
           if (stockBtn) {
             const qty = Number(stockBtn.dataset.stockQty);
@@ -1508,7 +1537,6 @@
             return reloadGamesData();
           }
 
-          // 관리자 날짜 개방/차단 토글
           const holChip = e.target.closest('[data-toggle-hol]');
           if (holChip) {
             const d = holChip.dataset.toggleHol;
@@ -1517,7 +1545,6 @@
           }
         });
 
-        // 입력 및 필터 이벤트
         $('gameSearchInput').addEventListener('input', renderGamesList);
         $('gamePlayersFilter').addEventListener('change', renderGamesList);
         $('gameAvailFilter').addEventListener('change', renderGamesList);
@@ -1527,7 +1554,6 @@
         $('modalReserveForm').addEventListener('submit', submitModalReservation);
         $('myLookupForm').addEventListener('submit', lookupMyReservations);
 
-        // 관리자 로그인/로그아웃/필터/저장
         $('adminLoginForm').addEventListener('submit', async (e) => {
           e.preventDefault();
           const pass = $('adminPassInput').value.trim();
@@ -1599,13 +1625,20 @@
 
         $('schedWeekdaysBox').addEventListener('change', renderScheduleDatesGrid);
         $('btnSaveSchedule').addEventListener('click', async () => {
+          const returnLoc = $('schedReturnLocation').value.trim();
+          if (!returnLoc) { alert('반납 장소를 입력해 주세요.'); return; }
+
           await callApi('adminSaveScheduleSettings', [{
             deadlineOffsetDays: Number($('schedOffsetDays').value),
             reservationDeadlineTime: $('schedDeadlineTime').value,
+            rentalStartTime: $('schedRentalStart').value,
+            rentalEndTime: $('schedRentalEnd').value,
+            returnDeadlineTime: $('schedReturnDeadline').value,
+            returnLocation: returnLoc,
             allowedWeekdays: $$('.sched-wd').filter(c => c.checked).map(c => Number(c.value)),
             holidays: [...state.scheduleHolidaysSet]
           }, state.adminKey], { loadingText: '저장 중...' });
-          alert('예약 날짜 설정이 저장되었습니다.');
+          alert('시간 및 날짜 설정이 저장되었습니다.');
           localStorage.removeItem(CACHE_KEY);
           await Promise.all([loadAdminScheduleSettings(true), initApp()]);
         });
