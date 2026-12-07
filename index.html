@@ -8,26 +8,24 @@
     :root {
       --bg: #f6f8fc;
       --surface: #ffffff;
-      --surface-soft: #f0f4ff;
       --primary: #5b6ef5;
       --primary-hover: #4658e0;
       --primary-light: #eef1ff;
       --secondary: #8b5cf6;
-      --secondary-light: #f3e8ff;
-      --accent-mint: #10b981;
-      --accent-mint-bg: #ecfdf5;
-      --accent-amber: #f59e0b;
-      --accent-amber-bg: #fffbeb;
-      --accent-rose: #ef4444;
-      --accent-rose-bg: #fef2f2;
-      --text-main: #1e293b;
-      --text-sub: #64748b;
+      --mint: #10b981;
+      --mint-bg: #ecfdf5;
+      --amber: #f59e0b;
+      --amber-bg: #fffbeb;
+      --rose: #ef4444;
+      --rose-bg: #fef2f2;
+      --text: #1e293b;
+      --sub: #64748c;
       --border: #e2e8f0;
       --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.05);
       --shadow-md: 0 8px 24px rgba(91, 110, 245, 0.08);
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-sm: 10px;
     }
 
     * {
@@ -38,8 +36,8 @@
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text-main);
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
       display: flex;
@@ -74,68 +72,45 @@
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
-      box-shadow: 0 4px 10px rgba(91, 110, 245, 0.25);
+      font-size: 19px;
     }
 
     .brand-title {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      color: var(--text-main);
       letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--text-sub);
     }
 
     nav {
       display: flex;
       gap: 6px;
       overflow-x: auto;
-      padding-bottom: 2px;
     }
 
     .nav-btn {
       border: none;
       background: transparent;
-      color: var(--text-sub);
+      color: var(--sub);
       font-weight: 700;
       font-size: 0.92rem;
       padding: 9px 14px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-sm);
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s, color 0.15s;
     }
 
-    .nav-btn:hover {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .nav-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .nav-btn.admin-tab {
-      color: var(--secondary);
-    }
-
-    .nav-btn.admin-tab.active {
-      background: var(--secondary);
-      color: #ffffff;
-    }
+    .nav-btn:hover { background: var(--primary-light); color: var(--primary); }
+    .nav-btn.active { background: var(--primary); color: #fff; }
+    .nav-btn.admin-tab { color: var(--secondary); }
+    .nav-btn.admin-tab.active { background: var(--secondary); color: #fff; }
 
     main {
       max-width: 1120px;
@@ -145,52 +120,15 @@
       flex: 1;
     }
 
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
+    .section { display: none; }
+    .section.active { display: block; }
 
     .card {
       background: var(--surface);
-      border-radius: var(--radius-lg);
+      border-radius: var(--r-lg);
       padding: 22px;
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--border);
-    }
-
-    .hero-banner {
-      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 100%);
-      border: 1px solid #e0e7ff;
-      border-radius: var(--radius-lg);
-      padding: 28px 26px;
-      margin-bottom: 24px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .hero-text h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #1e1b4b;
-      margin-bottom: 8px;
-    }
-
-    .hero-text p {
-      color: #475569;
-      font-size: 0.96rem;
-      max-width: 580px;
-    }
-
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
     }
 
     .btn {
@@ -199,134 +137,57 @@
       justify-content: center;
       gap: 6px;
       border: none;
-      border-radius: var(--radius-sm);
-      padding: 11px 18px;
-      font-size: 0.94rem;
+      border-radius: var(--r-sm);
+      padding: 10px 16px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s, opacity 0.15s;
     }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-secondary {
-      background: var(--secondary);
-      color: #fff;
-    }
-
-    .btn-soft {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .btn-soft:hover:not(:disabled) {
-      background: #dfe5ff;
-    }
-
-    .btn-outline {
-      background: #fff;
-      border: 1px solid var(--border);
-      color: var(--text-main);
-    }
-
-    .btn-outline:hover:not(:disabled) {
-      background: #f8fafc;
-    }
-
-    .btn-danger {
-      background: var(--accent-rose-bg);
-      color: var(--accent-rose);
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: #fee2e2;
-    }
-
-    .btn-success {
-      background: var(--accent-mint-bg);
-      color: #047857;
-    }
-
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.82rem;
-      border-radius: 8px;
-    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-secondary { background: var(--secondary); color: #fff; }
+    .btn-soft { background: var(--primary-light); color: var(--primary); }
+    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--rose-bg); color: var(--rose); }
+    .btn-success { background: var(--mint-bg); color: #047857; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
+    .full-width { width: 100%; }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
     }
 
     .stat-card {
       background: var(--surface);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
+      border-radius: var(--r-md);
+      padding: 16px 18px;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
     }
+    .stat-label { font-size: 0.82rem; color: var(--sub); font-weight: 700; margin-bottom: 4px; }
+    .stat-value { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
+    .stat-desc { font-size: 0.8rem; color: var(--sub); margin-top: 3px; }
 
-    .stat-label {
-      font-size: 0.84rem;
-      color: var(--text-sub);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .stat-desc {
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      margin-top: 4px;
-    }
-
-    .rules-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 14px;
-    }
-
-    .rule-item {
-      background: var(--bg);
-      border-radius: var(--radius-md);
-      padding: 15px;
+    .rules-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--surface);
       border: 1px solid var(--border);
-    }
-
-    .rule-item h4 {
-      font-size: 0.95rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-    }
-
-    .rule-item ul {
-      padding-left: 18px;
+      border-radius: var(--r-md);
+      padding: 14px 18px;
+      margin-bottom: 24px;
       font-size: 0.86rem;
-      color: var(--text-sub);
     }
-
-    .rule-item li {
-      margin-bottom: 4px;
+    .rules-strip span {
+      background: var(--bg);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-weight: 600;
     }
 
     .section-head {
@@ -335,14 +196,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
-
-    .section-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
+    .section-title { font-size: 1.2rem; font-weight: 800; }
 
     .filter-bar {
       display: flex;
@@ -350,40 +206,33 @@
       gap: 10px;
       background: var(--surface);
       padding: 14px;
-      border-radius: var(--radius-md);
+      border-radius: var(--r-md);
       border: 1px solid var(--border);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
+    .filter-bar .input { flex: 1; min-width: 180px; }
 
     .input, .select, .textarea {
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-sm);
       padding: 10px 12px;
       font-size: 0.92rem;
-      color: var(--text-main);
+      color: var(--text);
       background: #fff;
       outline: none;
     }
+    .input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
 
-    .input:focus, .select:focus, .textarea:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(91, 110, 245, 0.12);
-    }
-
-    .filter-bar .input {
-      flex: 1;
-      min-width: 180px;
-    }
-
+    /* 보드게임 카드 */
     .games-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+      gap: 16px;
     }
 
     .game-card {
       background: var(--surface);
-      border-radius: var(--radius-lg);
+      border-radius: var(--r-lg);
       overflow: hidden;
       border: 1px solid var(--border);
       box-shadow: var(--shadow-sm);
@@ -391,15 +240,11 @@
       flex-direction: column;
       cursor: pointer;
     }
-
-    .game-card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: #c7d2fe;
-    }
+    .game-card:hover { box-shadow: var(--shadow-md); border-color: #c7d2fe; }
 
     .game-thumb {
       width: 100%;
-      height: 165px;
+      height: 160px;
       background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
       display: flex;
       align-items: center;
@@ -407,16 +252,8 @@
       overflow: hidden;
       position: relative;
     }
-
-    .game-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .game-thumb-placeholder {
-      font-size: 2.8rem;
-    }
+    .game-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .game-thumb-placeholder { font-size: 2.8rem; }
 
     .game-badge {
       position: absolute;
@@ -428,403 +265,75 @@
       font-weight: 700;
     }
 
-    .badge-ok {
-      background: var(--accent-mint-bg);
-      color: #047857;
-    }
+    .badge-ok { background: var(--mint-bg); color: #047857; }
+    .badge-no { background: var(--rose-bg); color: var(--rose); }
+    .badge-warn { background: var(--amber-bg); color: #b45309; }
+    .badge-info { background: var(--primary-light); color: var(--primary); }
+    .badge-gray { background: #f1f5f9; color: #475569; }
 
-    .badge-no {
-      background: var(--accent-rose-bg);
-      color: var(--accent-rose);
-    }
-
-    .badge-warn {
-      background: var(--accent-amber-bg);
-      color: #b45309;
-    }
-
-    .badge-info {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .badge-gray {
-      background: #f1f5f9;
-      color: #475569;
-    }
-
-    .game-body {
-      padding: 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .game-name {
-      font-size: 1.06rem;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-
-    .game-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .meta-pill {
-      background: var(--bg);
-      color: var(--text-sub);
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 6px;
-    }
-
+    .game-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+    .game-name { font-size: 1.05rem; font-weight: 800; margin-bottom: 6px; }
+    .game-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .meta-pill { background: var(--bg); color: var(--sub); font-size: 0.78rem; font-weight: 600; padding: 3px 8px; border-radius: 6px; }
     .game-desc {
-      font-size: 0.85rem;
-      color: var(--text-sub);
+      font-size: 0.84rem;
+      color: var(--sub);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex: 1;
     }
 
-    /* 예약 화면 전용 레이아웃 */
-    .reserve-wrapper {
-      max-width: 820px;
-      margin: 0 auto;
-    }
+    .form-card { max-width: 600px; margin: 0 auto; }
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; }
+    .student-id-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
 
-    .step-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      margin-right: 6px;
-    }
-
-    .form-card {
-      max-width: 620px;
-      margin: 0 auto;
-    }
-
-    .form-group {
-      margin-bottom: 22px;
-    }
-
-    .form-label {
-      display: flex;
-      align-items: center;
-      font-size: 0.96rem;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--text-main);
-    }
-
-    .form-hint {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-      margin-top: 6px;
-    }
-
-    .student-id-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 8px;
-    }
-
-    .full-width {
-      width: 100%;
-    }
-
-    /* 달력 (캘린더) UI */
-    .calendar-box {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
-    }
-
-    .cal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .cal-month-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .cal-nav-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-weight: 800;
-      cursor: pointer;
-      color: var(--text-main);
-    }
-
-    .cal-nav-btn:hover {
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    .cal-weekdays {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      text-align: center;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      margin-bottom: 6px;
-    }
-
-    .cal-weekdays span:first-child { color: var(--accent-rose); }
+    /* 달력 */
+    .calendar-box { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 14px; }
+    .cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .cal-month-title { font-size: 1rem; font-weight: 800; }
+    .cal-nav-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
+    .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+    .cal-weekdays { text-align: center; font-size: 0.76rem; font-weight: 700; color: var(--sub); margin-bottom: 6px; }
+    .cal-weekdays span:first-child { color: var(--rose); }
     .cal-weekdays span:last-child { color: var(--primary); }
 
-    .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-    }
-
     .cal-day {
-      aspect-ratio: 1 / 0.88;
-      min-height: 46px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .cal-day.empty {
-      background: transparent;
-      cursor: default;
-    }
-
-    .cal-day.disabled {
-      background: #f1f5f9;
-      color: #94a3b8;
-      cursor: not-allowed;
-      font-weight: 500;
-    }
-
-    .cal-day.open {
-      border-color: #c7d2fe;
-      color: var(--text-main);
-    }
-
-    .cal-day.open:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .cal-day.selected {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 10px rgba(91, 110, 245, 0.28);
-    }
-
-    .cal-day-tag {
-      font-size: 0.65rem;
-      font-weight: 700;
-      margin-top: 2px;
-    }
-
-    .cal-day.open .cal-day-tag { color: var(--primary); }
-    .cal-day.selected .cal-day-tag { color: #e0e7ff; }
-    .cal-day.disabled .cal-day-tag { color: #94a3b8; }
-
-    .cal-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 10px;
-      font-size: 0.78rem;
-      color: var(--text-sub);
-    }
-
-    .legend-dot {
-      display: inline-block;
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      margin-right: 4px;
-      vertical-align: middle;
-    }
-
-    /* 카드형 보드게임 선택 그리드 */
-    .select-games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-      gap: 12px;
-    }
-
-    .select-game-card {
-      background: #fff;
-      border: 2px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    .select-game-card:hover:not(.disabled) {
-      border-color: #a5b4fc;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .select-game-card.selected {
-      border-color: var(--primary);
-      background: #f8faff;
-      box-shadow: 0 0 0 3px rgba(91, 110, 245, 0.16);
-    }
-
-    .select-game-card.disabled {
-      opacity: 0.52;
-      cursor: not-allowed;
-      background: #f8fafc;
-    }
-
-    .select-card-thumb {
-      width: 100%;
-      height: 105px;
-      background: linear-gradient(135deg, #e0e7ff, #f3e8ff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .select-card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .select-check-mark {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 800;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
-
-    .select-game-card.selected .select-check-mark {
-      display: flex;
-    }
-
-    .select-card-body {
-      padding: 11px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .select-card-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-      color: var(--text-main);
-    }
-
-    .select-card-sub {
-      font-size: 0.76rem;
-      color: var(--text-sub);
-    }
-
-    /* 주의사항 체크리스트 박스 */
-    .checklist-box {
-      background: #fffbeb;
-      border: 1px solid #fde68a;
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-    }
-
-    .checklist-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #92400e;
-    }
-
-    .checklist-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 8px 10px;
-      background: #fff;
+      min-height: 44px;
       border-radius: 9px;
-      border: 1px solid #fef3c7;
-      margin-bottom: 8px;
-      cursor: pointer;
-      font-size: 0.86rem;
-      color: var(--text-main);
-    }
-
-    .checklist-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .checklist-item input[type="checkbox"] {
-      width: 18px;
-      height: 18px;
-      margin-top: 2px;
-      accent-color: var(--primary);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* 예약 내역 카드 */
-    .res-list {
+      border: 1px solid transparent;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.86rem;
+      font-weight: 700;
     }
+    .cal-day.empty { background: transparent; }
+    .cal-day.open { background: var(--mint-bg); border-color: #a7f3d0; color: #065f46; cursor: pointer; }
+    .cal-day.open:hover { background: #d1fae5; }
+    .cal-day.selected { background: var(--primary) !important; border-color: var(--primary) !important; color: #fff !important; }
+    .cal-day.disabled { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; font-weight: 500; }
+    .cal-day.soldout { background: var(--rose-bg); color: #b91c1c; cursor: not-allowed; }
+    .cal-day-tag { font-size: 0.64rem; font-weight: 700; }
 
+    .cal-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 0.76rem; color: var(--sub); }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+
+    /* 체크리스트 */
+    .checklist-box { background: var(--amber-bg); border: 1px solid #fde68a; border-radius: var(--r-md); padding: 12px 14px; }
+    .checklist-item { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; font-size: 0.84rem; cursor: pointer; }
+    .checklist-item input[type="checkbox"] { width: 17px; height: 17px; margin-top: 2px; accent-color: var(--primary); cursor: pointer; flex-shrink: 0; }
+
+    /* 예약 내역 */
+    .res-list { display: flex; flex-direction: column; gap: 12px; }
     .res-item {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border-radius: var(--r-md);
       padding: 16px 18px;
       display: flex;
       flex-wrap: wrap;
@@ -833,118 +342,32 @@
       gap: 12px;
       box-shadow: var(--shadow-sm);
     }
+    .res-info h4 { font-size: 1.02rem; font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .res-sub { font-size: 0.85rem; color: var(--sub); }
+    .status-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
 
-    .res-info h4 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    /* 관리자 */
+    .admin-subtabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .subtab-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; font-size: 0.86rem; font-weight: 700; color: var(--sub); cursor: pointer; }
+    .subtab-btn.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
 
-    .res-sub {
-      font-size: 0.85rem;
-      color: var(--text-sub);
-    }
+    .table-wrap { overflow-x: auto; background: var(--surface); border-radius: var(--r-md); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; font-size: 0.86rem; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 700; color: var(--sub); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    .action-group { display: flex; flex-wrap: wrap; gap: 5px; }
 
-    .status-pill {
-      display: inline-block;
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
+    .weekday-checks { display: flex; flex-wrap: wrap; gap: 8px; }
+    .weekday-chip { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+    .schedule-dates-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-top: 10px; }
+    .schedule-date-chip { padding: 9px 11px; border-radius: 10px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; font-size: 0.84rem; font-weight: 700; cursor: pointer; }
+    .schedule-date-chip.open { background: var(--mint-bg); border-color: #a7f3d0; color: #065f46; }
+    .schedule-date-chip.closed { background: var(--rose-bg); border-color: #fecaca; color: #991b1b; }
 
-    .admin-subtabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .subtab-btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      cursor: pointer;
-    }
-
-    .subtab-btn.active {
-      background: var(--secondary);
-      color: #fff;
-      border-color: var(--secondary);
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 720px;
-      font-size: 0.86rem;
-    }
-
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background: #f8fafc;
-      font-weight: 700;
-      color: var(--text-sub);
-      white-space: nowrap;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .action-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
-    }
-
-    .alert-box {
-      padding: 13px 16px;
-      border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      margin-bottom: 16px;
-      font-weight: 600;
-    }
-
-    .alert-info {
-      background: var(--primary-light);
-      color: #3730a3;
-    }
-
-    .alert-warn {
-      background: var(--accent-amber-bg);
-      color: #92400e;
-    }
-
-    .alert-error {
-      background: var(--accent-rose-bg);
-      color: #991b1b;
-    }
-
-    .alert-success {
-      background: var(--accent-mint-bg);
-      color: #065f46;
-    }
+    .alert-box { padding: 12px 15px; border-radius: var(--r-sm); font-size: 0.86rem; margin-bottom: 14px; font-weight: 600; }
+    .alert-error { background: var(--rose-bg); color: #991b1b; }
+    .alert-success { background: var(--mint-bg); color: #065f46; }
 
     .loading-overlay {
       position: fixed;
@@ -957,23 +380,9 @@
       flex-direction: column;
       gap: 10px;
     }
-
-    .loading-overlay.show {
-      display: flex;
-    }
-
-    .spinner {
-      width: 38px;
-      height: 38px;
-      border: 4px solid #e0e7ff;
-      border-top-color: var(--primary);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    .loading-overlay.show { display: flex; }
+    .spinner { width: 36px; height: 36px; border: 4px solid #e0e7ff; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.75s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     .modal-backdrop {
       position: fixed;
@@ -982,302 +391,118 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 500;
     }
-
-    .modal-backdrop.show {
-      display: flex;
-    }
-
+    .modal-backdrop.show { display: flex; }
     .modal-box {
       background: #fff;
-      border-radius: var(--radius-lg);
-      max-width: 500px;
+      border-radius: var(--r-lg);
+      max-width: 560px;
       width: 100%;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2);
     }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--sub); }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .modal-close {
-      background: none;
-      border: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-      color: var(--text-sub);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 40px 20px;
-      color: var(--text-sub);
-      background: var(--surface);
-      border-radius: var(--radius-md);
-      border: 1px dashed var(--border);
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 0.8rem;
-      color: var(--text-sub);
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--sub); background: var(--surface); border-radius: var(--r-md); border: 1px dashed var(--border); }
+    footer { text-align: center; padding: 18px; font-size: 0.8rem; color: var(--sub); border-top: 1px solid var(--border); background: var(--surface); }
 
     @media (max-width: 640px) {
-      .hero-text h1 { font-size: 1.3rem; }
       .header-inner { padding: 12px 14px; }
       .nav-btn { padding: 8px 10px; font-size: 0.85rem; }
-      .select-games-grid { grid-template-columns: repeat(2, 1fr); }
-      .cal-day { min-height: 40px; font-size: 0.82rem; }
+      .cal-day { min-height: 38px; font-size: 0.8rem; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 전역 로딩 표시 -->
   <div id="loadingOverlay" class="loading-overlay">
     <div class="spinner"></div>
-    <div id="loadingText" style="font-weight:700; color:#334155;">데이터를 불러오는 중...</div>
+    <div id="loadingText" style="font-weight:700; color:#334155;">불러오는 중...</div>
   </div>
 
-  <!-- 상단 네비게이션 -->
   <header>
     <div class="header-inner">
-      <div class="brand" onclick="switchTab('home')">
+      <div class="brand" data-tab="home">
         <div class="brand-icon">🎲</div>
-        <div>
-          <div id="headerSchoolName" class="brand-title">우리 학교 보드게임 대여소</div>
-          <div class="brand-sub">점심시간 교실 보드게임 예약 시스템</div>
-        </div>
+        <div id="headerSchoolName" class="brand-title">우리 학교 보드게임 대여소</div>
       </div>
-      <nav>
-        <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">홈</button>
-        <button class="nav-btn" data-tab="games" onclick="switchTab('games')">보드게임 목록</button>
-        <button class="nav-btn" data-tab="reserve" onclick="switchTab('reserve')">예약 신청</button>
-        <button class="nav-btn" data-tab="my" onclick="switchTab('my')">예약 확인</button>
-        <button class="nav-btn admin-tab" data-tab="admin" onclick="switchTab('admin')">관리자</button>
+      <nav id="mainNav">
+        <button class="nav-btn active" data-tab="home">홈</button>
+        <button class="nav-btn" data-tab="games">보드게임 목록</button>
+        <button class="nav-btn" data-tab="my">예약 확인</button>
+        <button class="nav-btn admin-tab" data-tab="admin">관리자</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- 연결 오류 알림 -->
     <div id="globalError" class="alert-box alert-error" style="display:none;"></div>
 
-    <!-- ① 메인 화면 -->
+    <!-- ① 홈 -->
     <section id="sec-home" class="section active">
-      <div class="hero-banner">
-        <div class="hero-text">
-          <h1>점심시간을 더 즐겁게! 🎲</h1>
-          <p>원하는 보드게임을 미리 예약하고, 아침에 대여해 점심시간 동안 교실에서 친구들과 함께 즐겨보세요.</p>
-        </div>
-        <div class="hero-actions">
-          <button class="btn btn-primary" onclick="switchTab('reserve')">지금 예약하기</button>
-          <button class="btn btn-outline" onclick="switchTab('games')">게임 둘러보기</button>
-        </div>
-      </div>
-
       <div class="grid-3">
         <div class="stat-card">
-          <div class="stat-label">📅 오늘 날짜 (<span id="homeTodayDate">-</span>)</div>
-          <div class="stat-value" id="homeTodayBookable">확인 중</div>
-          <div class="stat-desc" id="homeNextReservable">예약 가능일 불러오는 중...</div>
+          <div class="stat-label">📅 오늘 (<span id="homeTodayDate">-</span>)</div>
+          <div class="stat-value" id="homeTodayStatus">확인 중</div>
+          <div class="stat-desc" id="homeNextReservable">-</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">🎯 대여 가능한 보드게임</div>
+          <div class="stat-label">🎯 대여 가능 게임</div>
           <div class="stat-value"><span id="homeAvailableGames">0</span>종</div>
-          <div class="stat-desc">전체 등록 게임 <span id="homeTotalGames">0</span>종 중 대여 가능</div>
+          <div class="stat-desc">전체 <span id="homeTotalGames">0</span>종</div>
         </div>
         <div class="stat-card">
-          <div class="stat-label">⏰ 오늘의 운영 시간</div>
-          <div class="stat-value" style="font-size:1.25rem;" id="homeTimeSummary">08:00 대여 / 13:25 반납</div>
+          <div class="stat-label">⏰ 이용 및 반납</div>
+          <div class="stat-value" style="font-size:1.2rem;" id="homeTimeSummary">08:00 대여 / 13:25 반납</div>
           <div class="stat-desc" id="homeReturnPlace">반납: 지정된 보드게임 반납함</div>
         </div>
       </div>
 
-      <div class="card" style="margin-bottom: 24px;">
-        <div class="section-head" style="margin-bottom:6px;">
-          <h2 class="section-title">📌 예약 및 이용 규칙 안내</h2>
-        </div>
-        <div class="rules-grid">
-          <div class="rule-item">
-            <h4>1. 사전 예약 규칙</h4>
-            <ul>
-              <li>대여일 <strong>전날 <span id="ruleDeadline">16:30</span>까지</strong> 예약 가능</li>
-              <li><strong>대여일 당일 예약 불가</strong></li>
-              <li>취소는 <strong>대여일 전날까지</strong> 가능</li>
-              <li>보유 수량 초과 및 동일 날짜 중복 예약 불가</li>
-            </ul>
-          </div>
-          <div class="rule-item">
-            <h4>2. 대여 및 점심시간 이용</h4>
-            <ul>
-              <li>대여 시간: 아침 (<span id="ruleRentalTime">08:00 ~ 08:40</span>)</li>
-              <li>점심시간 중 교실에서 자유롭게 이용</li>
-              <li>구성품이 분실·훼손되지 않도록 주의</li>
-            </ul>
-          </div>
-          <div class="rule-item">
-            <h4>3. 반납 및 구성품 확인</h4>
-            <ul>
-              <li>반납 마감: <strong>당일 <span id="ruleReturnTime">13:25</span>까지</strong></li>
-              <li>반납 장소: <strong><span id="ruleReturnLocation">지정된 보드게임 반납함</span></strong></li>
-              <li>방과 후 학생회가 구성품 정상 여부를 확인합니다</li>
-            </ul>
-          </div>
-        </div>
+      <div class="rules-strip">
+        <span>📝 예약 마감: <strong id="ruleDeadline">08:35</strong>까지</span>
+        <span>🌅 대여: <strong id="ruleRentalTime">08:00 ~ 08:40</strong></span>
+        <span>🍱 이용: <strong>점심시간 교실</strong></span>
+        <span>📥 반납: <strong id="ruleReturnTime">13:25</strong>까지 (<span id="ruleReturnLocation">지정된 보드게임 반납함</span>)</span>
       </div>
 
       <div class="section-head">
-        <h2 class="section-title">✨ 이용 가능한 보드게임</h2>
-        <button class="btn btn-soft btn-sm" onclick="switchTab('games')">전체 보기 →</button>
+        <h2 class="section-title">🎲 보드게임 선택 및 예약</h2>
+        <button class="btn btn-soft btn-sm" data-tab="games">전체 목록 →</button>
       </div>
       <div id="homeGamesGrid" class="games-grid"></div>
     </section>
 
-    <!-- ② 보드게임 목록 화면 -->
+    <!-- ② 보드게임 목록 -->
     <section id="sec-games" class="section">
       <div class="section-head">
-        <h2 class="section-title">🎲 전체 보드게임 목록</h2>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <label for="gamesDateCheck" style="font-size:0.84rem; font-weight:700; color:var(--text-sub);">날짜별 잔여수량:</label>
-          <select id="gamesDateCheck" class="select" onchange="onGamesDateFilterChange()">
-            <option value="">전체 보유 수량 기준</option>
-          </select>
-        </div>
+        <h2 class="section-title">🎲 전체 보드게임</h2>
       </div>
-
       <div class="filter-bar">
-        <input type="text" id="gameSearchInput" class="input" placeholder="게임 이름 또는 설명 검색..." oninput="renderGamesList()" />
-        <select id="gamePlayersFilter" class="select" onchange="renderGamesList()">
+        <input type="text" id="gameSearchInput" class="input" placeholder="게임 이름 검색..." />
+        <select id="gamePlayersFilter" class="select">
           <option value="all">인원 전체</option>
           <option value="2">2인 가능</option>
           <option value="4">4인 가능</option>
           <option value="5">5인 이상 가능</option>
         </select>
-        <select id="gameAvailFilter" class="select" onchange="renderGamesList()">
+        <select id="gameAvailFilter" class="select">
           <option value="all">전체 상태</option>
           <option value="available">예약 가능만</option>
         </select>
       </div>
-
       <div id="gamesListGrid" class="games-grid"></div>
     </section>
 
-    <!-- ③ 예약 화면 (달력 + 카드 선택 + 주의사항 체크리스트) -->
-    <section id="sec-reserve" class="section">
-      <div class="card reserve-wrapper">
-        <h2 class="section-title" style="margin-bottom:6px;">📝 보드게임 예약 신청</h2>
-        <p style="font-size:0.86rem; color:var(--text-sub); margin-bottom:20px;">
-          대여일 전날 <span id="formDeadlineText">16:30</span>까지 신청할 수 있으며, 당일 예약은 불가능합니다.
-        </p>
-
-        <div id="reserveAlert" style="display:none;"></div>
-
-        <form id="reserveForm" onsubmit="submitReservation(event)">
-          <!-- STEP 1: 달력으로 대여 날짜 선택 -->
-          <div class="form-group">
-            <label class="form-label"><span class="step-badge">1</span> 대여 희망 날짜 선택 (달력)</label>
-            <input type="hidden" id="resSelectedDate" />
-            <div class="calendar-box">
-              <div class="cal-header">
-                <button type="button" class="cal-nav-btn" onclick="moveCalendarMonth(-1)" title="이전 달">‹</button>
-                <div id="calMonthTitle" class="cal-month-title">2026년 12월</div>
-                <button type="button" class="cal-nav-btn" onclick="moveCalendarMonth(1)" title="다음 달">›</button>
-              </div>
-              <div class="cal-weekdays">
-                <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
-              </div>
-              <div id="calDaysGrid" class="cal-days"></div>
-              <div class="cal-legend">
-                <span><i class="legend-dot" style="background:#fff; border:1px solid #c7d2fe;"></i>예약 가능</span>
-                <span><i class="legend-dot" style="background:var(--primary);"></i>선택된 날짜</span>
-                <span><i class="legend-dot" style="background:#f1f5f9;"></i>예약 불가/마감</span>
-              </div>
-            </div>
-            <div id="resDateHint" class="form-hint" style="font-weight:700; color:var(--primary);">
-              달력에서 예약 가능한 날짜를 클릭해 주세요.
-            </div>
-          </div>
-
-          <!-- STEP 2: 카드 형태로 보드게임 선택 -->
-          <div class="form-group">
-            <label class="form-label"><span class="step-badge">2</span> 보드게임 선택 (카드 클릭)</label>
-            <input type="hidden" id="resSelectedGameId" />
-            <div id="resGamesCardGrid" class="select-games-grid"></div>
-            <div id="resGameStockHint" class="form-hint" style="font-weight:700; color:var(--primary);"></div>
-          </div>
-
-          <!-- STEP 3: 신청자 정보 입력 -->
-          <div class="form-group">
-            <label class="form-label"><span class="step-badge">3</span> 신청 학생 정보</label>
-            <div class="student-id-row" style="margin-bottom:10px;">
-              <select id="resGrade" class="select" required>
-                <option value="">학년 선택</option>
-                <option value="1">1학년</option>
-                <option value="2">2학년</option>
-                <option value="3">3학년</option>
-              </select>
-              <input type="number" id="resClass" class="input" min="1" max="20" placeholder="반 (예: 3)" required />
-              <input type="number" id="resNumber" class="input" min="1" max="50" placeholder="번호 (예: 15)" required />
-            </div>
-            <input type="text" id="resStudentName" class="input full-width" maxlength="20" placeholder="이름을 입력하세요 (예: 김민준)" required />
-          </div>
-
-          <!-- STEP 4: 필수 주의사항 체크리스트 -->
-          <div class="form-group">
-            <label class="form-label"><span class="step-badge">4</span> 예약 및 이용 주의사항 확인 (모두 체크 필수)</label>
-            <div class="checklist-box">
-              <div class="checklist-header">
-                <span>⚠️ 아래 내용을 모두 읽고 동의해야 예약할 수 있습니다.</span>
-                <button type="button" class="btn btn-outline btn-sm" onclick="checkAllRules()">전체 동의</button>
-              </div>
-              <label class="checklist-item">
-                <input type="checkbox" class="rule-chk" onchange="updateReserveButtonState()" />
-                <span>대여일 <strong>전날 <span id="chkDeadlineText">16:30</span>까지</strong>만 예약 가능하며, <strong>대여일 당일 예약 및 당일 취소는 불가능</strong>함을 확인했습니다.</span>
-              </label>
-              <label class="checklist-item">
-                <input type="checkbox" class="rule-chk" onchange="updateReserveButtonState()" />
-                <span>아침 시간(<span id="chkRentalText">08:00~08:40</span>)에 수령하고, 점심시간 이용 후 <strong>당일 <span id="chkReturnText">13:25</span>까지 <span id="chkLocationText">지정된 보드게임 반납함</span></strong>에 반납하겠습니다.</span>
-              </label>
-              <label class="checklist-item">
-                <input type="checkbox" class="rule-chk" onchange="updateReserveButtonState()" />
-                <span>보드게임 구성품(카드, 말, 주사위 등)이 <strong>분실되거나 훼손되지 않도록</strong> 소중히 다루겠습니다.</span>
-              </label>
-              <label class="checklist-item">
-                <input type="checkbox" class="rule-chk" onchange="updateReserveButtonState()" />
-                <span>반납 시간을 지키지 않거나 구성품 문제가 발생할 경우 <strong>추후 보드게임 이용이 제한될 수 있음</strong>에 동의합니다.</span>
-              </label>
-            </div>
-          </div>
-
-          <button type="submit" id="btnSubmitReserve" class="btn btn-primary full-width" style="padding:14px; font-size:1rem;" disabled>
-            날짜·게임 선택 및 주의사항 체크 후 예약하기
-          </button>
-        </form>
-      </div>
-    </section>
-
-    <!-- ④ 예약 확인 화면 -->
+    <!-- ③ 예약 확인 -->
     <section id="sec-my" class="section">
       <div class="card form-card" style="margin-bottom:20px;">
-        <h2 class="section-title" style="margin-bottom:6px;">🔍 내 예약 및 대여 확인</h2>
-        <p style="font-size:0.86rem; color:var(--text-sub); margin-bottom:16px;">
-          예약 시 입력한 학년, 반, 번호, 이름을 입력하면 내 예약 내역과 반납 상태를 확인할 수 있습니다.
-        </p>
-
-        <form id="myLookupForm" onsubmit="lookupMyReservations(event)">
+        <h2 class="section-title" style="margin-bottom:14px;">🔍 내 예약 확인</h2>
+        <form id="myLookupForm">
           <div class="form-group">
             <div class="student-id-row">
               <select id="myGrade" class="select" required>
@@ -1286,83 +511,70 @@
                 <option value="2">2학년</option>
                 <option value="3">3학년</option>
               </select>
-              <input type="number" id="myClass" class="input" min="1" max="20" placeholder="반" required />
+              <select id="myClass" class="select" required>
+                <option value="">반</option>
+              </select>
               <input type="number" id="myNumber" class="input" min="1" max="50" placeholder="번호" required />
             </div>
           </div>
           <div class="form-group" style="display:flex; gap:8px;">
-            <input type="text" id="myStudentName" class="input" style="flex:1;" placeholder="이름 입력" required />
-            <button type="submit" class="btn btn-primary">조회하기</button>
+            <input type="text" id="myStudentName" class="input" style="flex:1;" placeholder="이름" required />
+            <button type="submit" class="btn btn-primary">조회</button>
           </div>
         </form>
       </div>
-
       <div id="myReservationsResult"></div>
     </section>
 
-    <!-- ⑤ 관리자 화면 -->
+    <!-- ④ 관리자 -->
     <section id="sec-admin" class="section">
       <div id="adminLoginBox" class="card form-card">
-        <h2 class="section-title" style="margin-bottom:6px;">🔐 학생회 관리자 인증</h2>
-        <p style="font-size:0.86rem; color:var(--text-sub); margin-bottom:16px;">
-          학생회 관리자 비밀번호를 입력해 주세요. 비밀번호는 서버에서 안전하게 검증됩니다.
-        </p>
+        <h2 class="section-title" style="margin-bottom:14px;">🔐 관리자 로그인</h2>
         <div id="adminLoginError" class="alert-box alert-error" style="display:none;"></div>
-        <form onsubmit="loginAdmin(event)">
+        <form id="adminLoginForm">
           <div class="form-group">
-            <label class="form-label">관리자 비밀번호 (ADMIN_PASSCODE)</label>
             <input type="password" id="adminPassInput" class="input full-width" placeholder="관리자 비밀번호 입력" required />
           </div>
-          <button type="submit" class="btn btn-secondary full-width">관리자 로그인</button>
+          <button type="submit" class="btn btn-secondary full-width">로그인</button>
         </form>
       </div>
 
       <div id="adminDashboard" style="display:none;">
         <div class="section-head">
-          <div>
-            <h2 class="section-title">🛠️ 학생회 관리자 대시보드</h2>
-            <div style="font-size:0.82rem; color:var(--text-sub);">예약 승인, 아침 대여/점심 반납 처리, 방과 후 구성품 점검 및 게임 재고 관리</div>
-          </div>
+          <h2 class="section-title">🛠️ 관리자 대시보드</h2>
           <div style="display:flex; gap:8px; align-items:center;">
-            <input type="text" id="adminStaffName" class="input" style="width:130px; padding:7px 10px;" placeholder="담당자 이름(선택)" />
-            <button class="btn btn-outline btn-sm" onclick="refreshAdminAll()">새로고침</button>
-            <button class="btn btn-danger btn-sm" onclick="logoutAdmin()">로그아웃</button>
+            <input type="text" id="adminStaffName" class="input" style="width:120px; padding:7px 10px;" placeholder="담당자명" />
+            <button class="btn btn-outline btn-sm" id="btnAdminRefresh">새로고침</button>
+            <button class="btn btn-danger btn-sm" id="btnAdminLogout">로그아웃</button>
           </div>
         </div>
 
-        <div class="admin-subtabs">
-          <button class="subtab-btn active" data-sub="reservations" onclick="switchAdminSubtab('reservations')">📋 예약 관리</button>
-          <button class="subtab-btn" data-sub="rentals" onclick="switchAdminSubtab('rentals')">🔄 대여/반납 & 구성품</button>
-          <button class="subtab-btn" data-sub="overdue" onclick="switchAdminSubtab('overdue')">🚨 미반납 내역</button>
-          <button class="subtab-btn" data-sub="games" onclick="switchAdminSubtab('games')">🎲 보드게임/재고 관리</button>
+        <div class="admin-subtabs" id="adminSubtabs">
+          <button class="subtab-btn active" data-sub="reservations">📋 예약 관리</button>
+          <button class="subtab-btn" data-sub="rentals">🔄 대여/반납 & 구성품</button>
+          <button class="subtab-btn" data-sub="overdue">🚨 미반납 내역</button>
+          <button class="subtab-btn" data-sub="games">🎲 보드게임/재고</button>
+          <button class="subtab-btn" data-sub="schedule">📅 예약 가능 날짜 설정</button>
         </div>
 
         <div id="admin-sub-reservations" class="admin-sub">
           <div class="filter-bar">
-            <input type="date" id="admResDate" class="input" style="max-width:170px;" onchange="loadAdminReservations()" />
-            <select id="admResStatus" class="select" onchange="loadAdminReservations()">
+            <input type="date" id="admResDate" class="input" style="max-width:165px;" />
+            <select id="admResStatus" class="select">
               <option value="">전체 상태</option>
               <option value="대기">대기</option>
               <option value="승인">승인</option>
               <option value="대여중">대여중</option>
               <option value="반납완료">반납완료</option>
               <option value="거절">거절</option>
-              <option value="취소">취소</option>
             </select>
-            <input type="text" id="admResQuery" class="input" placeholder="학번, 학생 이름, 게임명 검색..." oninput="loadAdminReservations()" />
-            <button class="btn btn-outline btn-sm" onclick="resetAdminResFilter()">필터 초기화</button>
+            <input type="text" id="admResQuery" class="input" placeholder="학번, 이름, 게임명 검색..." />
+            <button class="btn btn-outline btn-sm" id="btnResetResFilter">초기화</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>대여일</th>
-                  <th>게임명</th>
-                  <th>학생 정보</th>
-                  <th>상태</th>
-                  <th>메모</th>
-                  <th>관리 작업</th>
-                </tr>
+                <tr><th>대여일</th><th>게임명</th><th>학생</th><th>상태</th><th>메모</th><th>관리</th></tr>
               </thead>
               <tbody id="admResTableBody"></tbody>
             </table>
@@ -1371,33 +583,25 @@
 
         <div id="admin-sub-rentals" class="admin-sub" style="display:none;">
           <div class="filter-bar">
-            <input type="date" id="admRentDate" class="input" style="max-width:170px;" onchange="loadAdminRentals()" />
-            <select id="admRentStatus" class="select" onchange="loadAdminRentals()">
+            <input type="date" id="admRentDate" class="input" style="max-width:165px;" />
+            <select id="admRentStatus" class="select">
               <option value="">전체 대여상태</option>
               <option value="대여중">대여중</option>
               <option value="반납완료">반납완료</option>
             </select>
-            <select id="admCondStatus" class="select" onchange="loadAdminRentals()">
-              <option value="">전체 구성품상태</option>
+            <select id="admCondStatus" class="select">
+              <option value="">전체 구성품</option>
               <option value="확인대기">확인대기</option>
               <option value="정상">정상</option>
               <option value="분실">분실</option>
               <option value="훼손">훼손</option>
             </select>
-            <button class="btn btn-outline btn-sm" onclick="resetAdminRentFilter()">필터 초기화</button>
+            <button class="btn btn-outline btn-sm" id="btnResetRentFilter">초기화</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>대여일</th>
-                  <th>게임명</th>
-                  <th>학생</th>
-                  <th>대여/반납 시각</th>
-                  <th>반납 상태</th>
-                  <th>구성품 확인</th>
-                  <th>처리</th>
-                </tr>
+                <tr><th>대여일</th><th>게임명</th><th>학생</th><th>대여/반납 시각</th><th>상태</th><th>구성품</th><th>처리</th></tr>
               </thead>
               <tbody id="admRentTableBody"></tbody>
             </table>
@@ -1405,20 +609,10 @@
         </div>
 
         <div id="admin-sub-overdue" class="admin-sub" style="display:none;">
-          <div class="alert-box alert-warn">
-            현재 대여 중이며 아직 반납 완료 처리되지 않은 모든 내역입니다. 마감 시각(13:25)이 지난 건은 빨간색으로 표시됩니다.
-          </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>대여일</th>
-                  <th>반납 마감</th>
-                  <th>게임명</th>
-                  <th>학생 정보</th>
-                  <th>경과 상태</th>
-                  <th>빠른 반납 처리</th>
-                </tr>
+                <tr><th>대여일</th><th>반납 마감</th><th>게임명</th><th>학생</th><th>상태</th><th>처리</th></tr>
               </thead>
               <tbody id="admOverdueTableBody"></tbody>
             </table>
@@ -1427,53 +621,145 @@
 
         <div id="admin-sub-games" class="admin-sub" style="display:none;">
           <div class="section-head">
-            <h3 style="font-size:1.05rem;">등록된 보드게임 및 재고</h3>
-            <button class="btn btn-primary btn-sm" onclick="openGameFormModal()">+ 새 보드게임 등록</button>
+            <h3 style="font-size:1.05rem;">보드게임 및 재고 관리</h3>
+            <button class="btn btn-primary btn-sm" id="btnOpenNewGame">+ 새 게임 등록</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>게임명</th>
-                  <th>인원 / 시간</th>
-                  <th>보유 수량</th>
-                  <th>대여 가능</th>
-                  <th>관리</th>
-                </tr>
+                <tr><th>게임명</th><th>인원 / 시간</th><th>수량</th><th>상태</th><th>관리</th></tr>
               </thead>
               <tbody id="admGamesTableBody"></tbody>
             </table>
+          </div>
+        </div>
+
+        <div id="admin-sub-schedule" class="admin-sub" style="display:none;">
+          <div class="card" style="max-width:740px;">
+            <h3 style="font-size:1.05rem; margin-bottom:14px;">📅 예약 운영 날짜 및 마감 시각 설정</h3>
+            <div class="form-group">
+              <label class="form-label">예약 마감 기준 및 시각</label>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <select id="schedOffsetDays" class="select">
+                  <option value="0">대여일 당일</option>
+                  <option value="-1">대여일 전날</option>
+                </select>
+                <input type="time" id="schedDeadlineTime" class="input" value="08:35" />
+                <span style="font-size:0.86rem; color:var(--sub);">까지 예약 가능</span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">운영 요일 선택</label>
+              <div class="weekday-checks" id="schedWeekdaysBox">
+                <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="1" /> 월</label>
+                <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="2" /> 화</label>
+                <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="3" /> 수</label>
+                <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="4" /> 목</label>
+                <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="5" /> 금</label>
+                <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="6" /> 토</label>
+                <label class="weekday-chip"><input type="checkbox" class="sched-wd" value="0" /> 일</label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">날짜별 개별 개방/차단 (클릭하여 전환)</label>
+              <div id="schedDatesGrid" class="schedule-dates-grid"></div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; margin-top:16px;">
+              <button type="button" class="btn btn-secondary" id="btnSaveSchedule">날짜 설정 저장</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 보드게임 상세 모달 -->
-  <div id="gameDetailModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'gameDetailModal')">
+  <!-- 보드게임 상세 + 달력 예약 통합 모달 -->
+  <div id="gameReserveModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 id="detailTitle" style="font-size:1.2rem; font-weight:800;">게임 상세</h3>
-        <button class="modal-close" onclick="closeModal('gameDetailModal')">&times;</button>
+        <h3 id="modalGameTitle" style="font-size:1.2rem; font-weight:800;">보드게임 예약</h3>
+        <button class="modal-close" data-close="gameReserveModal">&times;</button>
       </div>
-      <div id="detailImageWrap" style="width:100%; height:190px; border-radius:12px; overflow:hidden; background:#eef2ff; display:flex; align-items:center; justify-content:center; margin-bottom:14px;"></div>
-      <div id="detailMeta" class="game-meta" style="margin-bottom:12px;"></div>
-      <p id="detailDesc" style="font-size:0.92rem; color:var(--text-main); white-space:pre-line; margin-bottom:18px;"></p>
-      <div style="display:flex; gap:8px; justify-content:flex-end;">
-        <button class="btn btn-outline" onclick="closeModal('gameDetailModal')">닫기</button>
-        <button id="detailReserveBtn" class="btn btn-primary">이 게임 예약하기</button>
-      </div>
+      <div id="modalGameImageWrap" style="width:100%; height:180px; border-radius:12px; overflow:hidden; background:#eef2ff; display:flex; align-items:center; justify-content:center; margin-bottom:12px;"></div>
+      <div id="modalGameMeta" class="game-meta" style="margin-bottom:8px;"></div>
+      <p id="modalGameDesc" style="font-size:0.88rem; color:var(--sub); margin-bottom:16px; white-space:pre-line;"></p>
+      <div id="modalReserveAlert" style="display:none;"></div>
+
+      <form id="modalReserveForm">
+        <div class="form-group">
+          <label class="form-label">1. 대여 날짜 선택</label>
+          <div class="calendar-box">
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn" data-cal-move="-1">‹</button>
+              <div id="modalCalMonthTitle" class="cal-month-title">2026년 12월</div>
+              <button type="button" class="cal-nav-btn" data-cal-move="1">›</button>
+            </div>
+            <div class="cal-weekdays">
+              <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+            </div>
+            <div id="modalCalDaysGrid" class="cal-days"></div>
+            <div class="cal-legend">
+              <span><i class="legend-dot" style="background:var(--mint-bg); border:1px solid #a7f3d0;"></i>예약 가능</span>
+              <span><i class="legend-dot" style="background:var(--primary);"></i>선택됨</span>
+              <span><i class="legend-dot" style="background:var(--rose-bg);"></i>수량 마감</span>
+              <span><i class="legend-dot" style="background:#f1f5f9;"></i>예약 불가</span>
+            </div>
+          </div>
+          <div id="modalDateStatusText" style="font-size:0.82rem; font-weight:700; color:var(--primary); margin-top:6px;">
+            초록색 날짜를 선택해 주세요.
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">2. 학생 정보 입력</label>
+          <div class="student-id-row" style="margin-bottom:8px;">
+            <select id="modalGrade" class="select" required>
+              <option value="">학년</option>
+              <option value="1">1학년</option>
+              <option value="2">2학년</option>
+              <option value="3">3학년</option>
+            </select>
+            <select id="modalClass" class="select" required>
+              <option value="">반</option>
+            </select>
+            <input type="number" id="modalNumber" class="input" min="1" max="50" placeholder="번호" required />
+          </div>
+          <input type="text" id="modalStudentName" class="input full-width" maxlength="20" placeholder="이름" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">3. 주의사항 확인</label>
+          <div class="checklist-box" id="modalChecklistBox">
+            <label class="checklist-item">
+              <input type="checkbox" class="modal-rule-chk" />
+              <span>예약 마감(<strong id="mChkDeadline">08:35</strong>) 및 당일 취소 불가를 확인했습니다.</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="modal-rule-chk" />
+              <span>당일 <strong id="mChkReturn">13:25</strong>까지 <strong id="mChkLocation">지정된 보드게임 반납함</strong>에 반납하겠습니다.</span>
+            </label>
+            <label class="checklist-item">
+              <input type="checkbox" class="modal-rule-chk" />
+              <span>구성품 분실 및 훼손이 발생하지 않도록 주의하겠습니다.</span>
+            </label>
+          </div>
+        </div>
+
+        <button type="submit" id="btnModalReserve" class="btn btn-primary full-width" style="padding:12px;" disabled>
+          날짜 선택 및 주의사항 체크 후 예약
+        </button>
+      </form>
     </div>
   </div>
 
   <!-- 관리자: 보드게임 등록/수정 모달 -->
-  <div id="gameFormModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'gameFormModal')">
+  <div id="gameFormModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
         <h3 id="gameModalTitle" style="font-size:1.15rem; font-weight:800;">보드게임 등록</h3>
-        <button class="modal-close" onclick="closeModal('gameFormModal')">&times;</button>
+        <button class="modal-close" data-close="gameFormModal">&times;</button>
       </div>
-      <form onsubmit="saveAdminGame(event)">
+      <form id="adminGameForm">
         <input type="hidden" id="editGameId" />
         <div class="form-group">
           <label class="form-label">게임 이름 *</label>
@@ -1481,1240 +767,850 @@
         </div>
         <div class="form-group">
           <label class="form-label">게임 설명</label>
-          <textarea id="editGameDesc" class="textarea full-width" rows="3" maxlength="500" placeholder="게임 규칙 요약 및 특징"></textarea>
+          <textarea id="editGameDesc" class="textarea full-width" rows="3" maxlength="500"></textarea>
         </div>
         <div class="form-group">
           <label class="form-label">이미지 URL (https://)</label>
           <input type="url" id="editGameImg" class="input full-width" placeholder="https://..." />
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;" class="form-group">
-          <div>
-            <label class="form-label">최소 인원 *</label>
-            <input type="number" id="editGameMin" class="input full-width" min="1" max="50" value="2" required />
-          </div>
-          <div>
-            <label class="form-label">최대 인원 *</label>
-            <input type="number" id="editGameMax" class="input full-width" min="1" max="50" value="4" required />
-          </div>
-          <div>
-            <label class="form-label">플레이 시간(분)</label>
-            <input type="number" id="editGameTime" class="input full-width" min="1" max="300" value="30" required />
-          </div>
+          <div><label class="form-label">최소 인원</label><input type="number" id="editGameMin" class="input full-width" min="1" max="50" value="2" required /></div>
+          <div><label class="form-label">최대 인원</label><input type="number" id="editGameMax" class="input full-width" min="1" max="50" value="4" required /></div>
+          <div><label class="form-label">시간(분)</label><input type="number" id="editGameTime" class="input full-width" min="1" max="300" value="30" required /></div>
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;" class="form-group">
-          <div>
-            <label class="form-label">보유 수량 *</label>
-            <input type="number" id="editGameQty" class="input full-width" min="0" max="99" value="1" required />
-          </div>
+          <div><label class="form-label">보유 수량</label><input type="number" id="editGameQty" class="input full-width" min="0" max="99" value="1" required /></div>
           <div>
             <label class="form-label">대여 가능 여부</label>
-            <select id="editGameAvail" class="select full-width">
-              <option value="true">가능</option>
-              <option value="false">불가 (점검/보관)</option>
-            </select>
+            <select id="editGameAvail" class="select full-width"><option value="true">가능</option><option value="false">불가</option></select>
           </div>
         </div>
-        <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('gameFormModal')">취소</button>
-          <button type="submit" class="btn btn-secondary">저장하기</button>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button type="button" class="btn btn-outline" data-close="gameFormModal">취소</button>
+          <button type="submit" class="btn btn-secondary">저장</button>
         </div>
       </form>
     </div>
   </div>
 
   <!-- 관리자: 구성품 확인 기록 모달 -->
-  <div id="condModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'condModal')">
+  <div id="condModal" class="modal-backdrop">
     <div class="modal-box">
       <div class="modal-header">
         <h3 style="font-size:1.15rem; font-weight:800;">🧩 구성품 확인 기록</h3>
-        <button class="modal-close" onclick="closeModal('condModal')">&times;</button>
+        <button class="modal-close" data-close="condModal">&times;</button>
       </div>
-      <form onsubmit="submitConditionCheck(event)">
+      <form id="adminCondForm">
         <input type="hidden" id="condRentalId" />
-        <p id="condTargetInfo" style="font-size:0.9rem; color:var(--text-sub); margin-bottom:14px;"></p>
+        <p id="condTargetInfo" style="font-size:0.9rem; color:var(--sub); margin-bottom:12px;"></p>
         <div class="form-group">
-          <label class="form-label">구성품 상태 *</label>
+          <label class="form-label">구성품 상태</label>
           <select id="condStatusSelect" class="select full-width" required>
-            <option value="정상">정상 (이상 없음)</option>
-            <option value="분실">분실 (카드/말 등 일부 분실)</option>
-            <option value="훼손">훼손 (파손/오염)</option>
+            <option value="정상">정상</option>
+            <option value="분실">분실</option>
+            <option value="훼손">훼손</option>
             <option value="확인대기">확인대기</option>
           </select>
         </div>
         <div class="form-group">
-          <label class="form-label">상세 메모 (분실/훼손 내역 기록)</label>
-          <textarea id="condNoteInput" class="textarea full-width" rows="3" maxlength="300" placeholder="예: 빨간색 말 1개 분실, 박스 모서리 찢어짐 등"></textarea>
+          <label class="form-label">메모</label>
+          <textarea id="condNoteInput" class="textarea full-width" rows="3" maxlength="300"></textarea>
         </div>
         <div style="display:flex; gap:8px; justify-content:flex-end;">
-          <button type="button" class="btn btn-outline" onclick="closeModal('condModal')">취소</button>
-          <button type="submit" class="btn btn-secondary">기록 저장</button>
+          <button type="button" class="btn btn-outline" data-close="condModal">취소</button>
+          <button type="submit" class="btn btn-secondary">저장</button>
         </div>
       </form>
     </div>
   </div>
 
-  <footer>
-    <span id="footerSchoolName">우리 학교 보드게임 대여소</span> · 학생회 자치 운영 서비스
-  </footer>
+  <footer><span id="footerSchoolName">우리 학교 보드게임 대여소</span></footer>
 
   <script>
-    /* ============================================================
-     *  백엔드 설정 및 API 통신 모듈
-     * ============================================================ */
-    const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyr8uclMl0Wfg0VqCeTW0fSN2acEYxhg3yrUGXSkITnqn78jyY836Mbr3leNBRCv9No1g/exec';
-    const CACHE_KEY = 'bg_initial_cache_v1';
+    (() => {
+      const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyr8uclMl0Wfg0VqCeTW0fSN2acEYxhg3yrUGXSkITnqn78jyY836Mbr3leNBRCv9No1g/exec';
+      const CACHE_KEY = 'bg_initial_cache_v3';
+      const MAX_CLASS_BY_GRADE = { '1': 5, '2': 6, '3': 7 };
 
-    const state = {
-      config: null,
-      games: [],
-      dates: [],
-      dateGamesCache: {},
-      calYear: new Date().getFullYear(),
-      calMonth: new Date().getMonth(), // 0 ~ 11
-      selectedDate: '',
-      selectedGameId: '',
-      adminKey: sessionStorage.getItem('bg_admin_key') || '',
-      isAdmin: false,
-      adminReservations: [],
-      adminRentals: [],
-      adminOverdue: []
-    };
+      const $ = (id) => document.getElementById(id);
+      const $$ = (sel) => [...document.querySelectorAll(sel)];
+      const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
-    let loadingCount = 0;
-    function setLoading(show, text) {
-      if (show) {
-        loadingCount++;
-        document.getElementById('loadingText').textContent = text || '처리 중입니다...';
-        document.getElementById('loadingOverlay').classList.add('show');
-      } else {
-        loadingCount = Math.max(0, loadingCount - 1);
-        if (loadingCount === 0) {
-          document.getElementById('loadingOverlay').classList.remove('show');
-        }
+      const state = {
+        config: null,
+        games: [],
+        dates: [],
+        modalGame: null,
+        modalCalDays: [],
+        modalCalYear: new Date().getFullYear(),
+        modalCalMonth: new Date().getMonth(),
+        modalSelectedDate: '',
+        adminKey: sessionStorage.getItem('bg_admin_key') || '',
+        isAdmin: false,
+        adminReservations: [],
+        adminRentals: [],
+        adminOverdue: [],
+        scheduleData: null,
+        scheduleHolidaysSet: new Set()
+      };
+
+      /* ---------- 로딩 & API 통신 ---------- */
+      let loadingCount = 0;
+      function setLoading(show, text = '처리 중...') {
+        loadingCount = show ? loadingCount + 1 : Math.max(0, loadingCount - 1);
+        $('loadingText').textContent = text;
+        $('loadingOverlay').classList.toggle('show', loadingCount > 0);
       }
-    }
 
-    function showGlobalError(msg) {
-      const el = document.getElementById('globalError');
-      if (!msg) {
-        el.style.display = 'none';
-        return;
+      function showGlobalError(msg) {
+        const el = $('globalError');
+        el.style.display = msg ? 'block' : 'none';
+        if (msg) el.textContent = '⚠️ ' + msg;
       }
-      el.textContent = '⚠️ ' + msg;
-      el.style.display = 'block';
-    }
 
-    async function callApi(action, args = [], options = {}) {
-      const silent = !!options.silent;
-      if (!silent) setLoading(true, options.loadingText);
-      showGlobalError('');
-
-      try {
-        const res = await fetch(BACKEND_URL, {
-          method: 'POST',
-          mode: 'cors',
-          redirect: 'follow',
-          headers: {
-            'Content-Type': 'text/plain;charset=utf-8'
-          },
-          body: JSON.stringify({ action, args })
-        });
-
-        if (!res.ok) {
-          throw new Error('서버 응답 오류 (HTTP ' + res.status + ')');
-        }
-
-        const json = await res.json();
-        if (!json.ok) {
-          throw new Error(json.error || '요청을 처리하지 못했습니다.');
-        }
-        return json.data;
-      } catch (err) {
-        if (!options.suppressGlobalError) {
-          showGlobalError(err.message || '백엔드 서버와 연결할 수 없습니다.');
-        }
-        throw err;
-      } finally {
-        if (!silent) setLoading(false);
-      }
-    }
-
-    /* ============================================================
-     *  초기화 및 화면 전환
-     * ============================================================ */
-    window.addEventListener('DOMContentLoaded', () => {
-      initApp();
-    });
-
-    async function initApp() {
-      let hasCache = false;
-      try {
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (cached && cached.config && cached.games && cached.dates) {
-          state.config = cached.config;
-          state.games = cached.games;
-          state.dates = cached.dates;
-          syncCalendarInitialMonth();
-          applyConfigToUI();
-          renderHome();
-          populateDateSelectors();
-          renderGamesList();
-          renderCalendar();
-          renderReserveGameCards(state.games, false);
-          hasCache = true;
-        }
-      } catch (e) {}
-
-      try {
-        const initData = await callApi('getInitialData', [], {
-          silent: hasCache,
-          loadingText: '대여소 정보를 불러오는 중...'
-        });
-
-        state.config = initData.config;
-        state.games = initData.games || [];
-        state.dates = initData.dates || [];
-        syncCalendarInitialMonth();
-
+      async function callApi(action, args = [], opts = {}) {
+        if (!opts.silent) setLoading(true, opts.loadingText);
+        showGlobalError('');
         try {
-          localStorage.setItem(CACHE_KEY, JSON.stringify(initData));
+          const res = await fetch(BACKEND_URL, {
+            method: 'POST',
+            mode: 'cors',
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ action, args })
+          });
+          if (!res.ok) throw new Error(`서버 응답 오류 (HTTP ${res.status})`);
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || '요청을 처리하지 못했습니다.');
+          return json.data;
+        } catch (err) {
+          if (!opts.suppressGlobalError) showGlobalError(err.message || '서버와 연결할 수 없습니다.');
+          throw err;
+        } finally {
+          if (!opts.silent) setLoading(false);
+        }
+      }
+
+      /* ---------- 공통 헬퍼 ---------- */
+      function updateClassOptions(gradeId, classId, selected = '') {
+        const max = MAX_CLASS_BY_GRADE[$(gradeId).value] || 0;
+        const sel = $(classId);
+        sel.innerHTML = '<option value="">반</option>' +
+          Array.from({ length: max }, (_, i) => `<option value="${i + 1}"${String(selected) === String(i + 1) ? ' selected' : ''}>${i + 1}반</option>`).join('');
+      }
+
+      const buildStudentId = (g, c, n) => `${String(g).trim()}-${String(c).trim().padStart(2, '0')}-${String(n).trim().padStart(2, '0')}`;
+      const openModal = (id) => $(id).classList.add('show');
+      const closeModal = (id) => $(id).classList.remove('show');
+
+      function getStatusBadgeClass(status) {
+        if (status === '승인' || status === '반납완료') return 'badge-ok';
+        if (status === '대기') return 'badge-warn';
+        if (status === '대여중') return 'badge-info';
+        if (['거절', '취소', '미수령'].includes(status)) return 'badge-no';
+        return 'badge-gray';
+      }
+
+      /* ---------- 초기화 & 탭 전환 ---------- */
+      function switchTab(tabName) {
+        $$('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
+        $$('.section').forEach(sec => sec.classList.toggle('active', sec.id === `sec-${tabName}`));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tabName === 'admin' && state.isAdmin) refreshAdminAll();
+      }
+
+      function applyConfigToUI() {
+        const c = state.config;
+        if (!c) return;
+        document.title = c.schoolName || '우리 학교 보드게임 대여소';
+        $('headerSchoolName').textContent = c.schoolName;
+        $('footerSchoolName').textContent = c.schoolName;
+        $('homeTodayDate').textContent = c.today;
+
+        const offsetLabel = c.deadlineOffsetDays === 0 ? '당일' : '전날';
+        const loc = c.returnLocation || '지정된 보드게임 반납함';
+        $('homeTimeSummary').textContent = `${c.rentalStartTime} 대여 / ${c.returnDeadlineTime} 반납`;
+        $('homeReturnPlace').textContent = `반납: ${loc}`;
+        $('ruleDeadline').textContent = `${offsetLabel} ${c.reservationDeadlineTime}`;
+        $('ruleRentalTime').textContent = `${c.rentalStartTime} ~ ${c.rentalEndTime}`;
+        $('ruleReturnTime').textContent = c.returnDeadlineTime;
+        $('ruleReturnLocation').textContent = loc;
+        $('mChkDeadline').textContent = `${offsetLabel} ${c.reservationDeadlineTime}`;
+        $('mChkReturn').textContent = c.returnDeadlineTime;
+        $('mChkLocation').textContent = loc;
+      }
+
+      async function initApp() {
+        let hasCache = false;
+        try {
+          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+          if (cached?.config && cached?.games && cached?.dates) {
+            Object.assign(state, { config: cached.config, games: cached.games, dates: cached.dates });
+            applyConfigToUI();
+            renderHome();
+            renderGamesList();
+            hasCache = true;
+          }
         } catch (e) {}
 
-        applyConfigToUI();
-        renderHome();
-        populateDateSelectors();
-        renderGamesList();
-        renderCalendar();
-        if (state.selectedDate && state.dateGamesCache[state.selectedDate]) {
-          renderReserveGameCards(state.dateGamesCache[state.selectedDate], true);
-        } else {
-          renderReserveGameCards(state.games, false);
-        }
-
-        if (state.adminKey) {
-          callApi('checkAdmin', [state.adminKey], { silent: true, suppressGlobalError: true })
-            .then(chk => {
-              if (chk && chk.isAdmin) {
-                state.isAdmin = true;
-                showAdminDashboard();
-              } else {
-                state.adminKey = '';
-                sessionStorage.removeItem('bg_admin_key');
-              }
-            })
-            .catch(() => {
-              state.adminKey = '';
-              sessionStorage.removeItem('bg_admin_key');
-            });
-        }
-      } catch (e) {
-        console.error('초기화 실패:', e);
-      }
-    }
-
-    function syncCalendarInitialMonth() {
-      const openDate = state.dates.find(d => d.open) || state.dates[0];
-      if (openDate && openDate.date) {
-        const parts = openDate.date.split('-');
-        state.calYear = Number(parts[0]);
-        state.calMonth = Number(parts[1]) - 1;
-      } else if (state.config && state.config.today) {
-        const parts = state.config.today.split('-');
-        state.calYear = Number(parts[0]);
-        state.calMonth = Number(parts[1]) - 1;
-      }
-    }
-
-    function applyConfigToUI() {
-      const c = state.config;
-      if (!c) return;
-      document.title = c.schoolName || '우리 학교 보드게임 대여소';
-      document.getElementById('headerSchoolName').textContent = c.schoolName;
-      document.getElementById('footerSchoolName').textContent = c.schoolName;
-      document.getElementById('homeTodayDate').textContent = c.today;
-
-      const rentalWindow = `${c.rentalStartTime} ~ ${c.rentalEndTime}`;
-      document.getElementById('homeTimeSummary').textContent = `${c.rentalStartTime} 대여 / ${c.returnDeadlineTime} 반납`;
-      document.getElementById('homeReturnPlace').textContent = `반납: ${c.returnLocation || '지정된 보드게임 반납함'}`;
-
-      document.getElementById('ruleDeadline').textContent = c.reservationDeadlineTime;
-      document.getElementById('ruleRentalTime').textContent = rentalWindow;
-      document.getElementById('ruleReturnTime').textContent = c.returnDeadlineTime;
-      document.getElementById('ruleReturnLocation').textContent = c.returnLocation || '지정된 보드게임 반납함';
-
-      document.getElementById('formDeadlineText').textContent = c.reservationDeadlineTime;
-      document.getElementById('chkDeadlineText').textContent = c.reservationDeadlineTime;
-      document.getElementById('chkRentalText').textContent = rentalWindow;
-      document.getElementById('chkReturnText').textContent = c.returnDeadlineTime;
-      document.getElementById('chkLocationText').textContent = c.returnLocation || '지정된 보드게임 반납함';
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tabName);
-      });
-      document.querySelectorAll('.section').forEach(sec => {
-        sec.classList.toggle('active', sec.id === 'sec-' + tabName);
-      });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-
-      if (tabName === 'admin' && state.isAdmin) {
-        refreshAdminAll();
-      }
-    }
-
-    /* ============================================================
-     *  ① 메인 화면 렌더링
-     * ============================================================ */
-    function renderHome() {
-      const total = state.games.length;
-      const avail = state.games.filter(g => g.available && g.quantity > 0).length;
-      document.getElementById('homeTotalGames').textContent = total;
-      document.getElementById('homeAvailableGames').textContent = avail;
-
-      const openDates = state.dates.filter(d => d.open);
-      document.getElementById('homeTodayBookable').textContent = '당일 예약 불가 (사전 예약제)';
-      if (openDates.length > 0) {
-        const next = openDates[0];
-        document.getElementById('homeNextReservable').textContent =
-          `가장 빠른 예약 가능일: ${next.date} (${next.weekday}) · 마감 ${next.deadlineAt}`;
-      } else {
-        document.getElementById('homeNextReservable').textContent = '현재 예약 가능한 날짜가 없습니다.';
-      }
-
-      const previewGames = state.games.filter(g => g.available && g.quantity > 0).slice(0, 4);
-      const grid = document.getElementById('homeGamesGrid');
-      if (previewGames.length === 0) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">현재 대여 가능한 보드게임이 없습니다.</div>';
-        return;
-      }
-      grid.innerHTML = previewGames.map(g => buildGameCardHtml(g)).join('');
-    }
-
-    /* ============================================================
-     *  ② 보드게임 목록 & 상세 모달
-     * ============================================================ */
-    function populateDateSelectors() {
-      const gamesDateSel = document.getElementById('gamesDateCheck');
-      gamesDateSel.innerHTML = '<option value="">전체 보유 수량 기준</option>';
-
-      state.dates.forEach(d => {
-        const opt1 = document.createElement('option');
-        opt1.value = d.date;
-        opt1.textContent = `${d.date} (${d.weekday})${d.open ? '' : ' - 마감/휴무'}`;
-        gamesDateSel.appendChild(opt1);
-      });
-    }
-
-    async function onGamesDateFilterChange() {
-      const date = document.getElementById('gamesDateCheck').value;
-      if (!date) {
-        renderGamesList();
-        return;
-      }
-      if (!state.dateGamesCache[date]) {
         try {
-          const status = await callApi('getDateStatus', [date], { loadingText: '날짜별 잔여 수량 확인 중...' });
-          state.dateGamesCache[date] = status.games || [];
-        } catch (e) {
-          return;
-        }
-      }
-      renderGamesList();
-    }
+          const initData = await callApi('getInitialData', [], { silent: hasCache, loadingText: '데이터를 불러오는 중...' });
+          Object.assign(state, { config: initData.config, games: initData.games || [], dates: initData.dates || [] });
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify(initData)); } catch (e) {}
 
-    function renderGamesList() {
-      const date = document.getElementById('gamesDateCheck').value;
-      const sourceGames = date && state.dateGamesCache[date] ? state.dateGamesCache[date] : state.games;
+          applyConfigToUI();
+          renderHome();
+          renderGamesList();
 
-      const keyword = document.getElementById('gameSearchInput').value.trim().toLowerCase();
-      const playersFilter = document.getElementById('gamePlayersFilter').value;
-      const availFilter = document.getElementById('gameAvailFilter').value;
-
-      const filtered = sourceGames.filter(g => {
-        if (keyword) {
-          const text = (g.name + ' ' + (g.description || '')).toLowerCase();
-          if (!text.includes(keyword)) return false;
-        }
-        if (playersFilter !== 'all') {
-          const p = Number(playersFilter);
-          if (p === 5) {
-            if (g.maxPlayers < 5) return false;
-          } else {
-            if (g.minPlayers > p || g.maxPlayers < p) return false;
+          if (state.adminKey) {
+            callApi('checkAdmin', [state.adminKey], { silent: true, suppressGlobalError: true })
+              .then(chk => {
+                if (chk?.isAdmin) { state.isAdmin = true; showAdminDashboard(); }
+                else { state.adminKey = ''; sessionStorage.removeItem('bg_admin_key'); }
+              })
+              .catch(() => { state.adminKey = ''; sessionStorage.removeItem('bg_admin_key'); });
           }
-        }
-        if (availFilter === 'available') {
-          const remain = g.remaining !== undefined ? g.remaining : g.quantity;
-          if (!g.available || remain <= 0) return false;
-        }
-        return true;
-      });
-
-      const grid = document.getElementById('gamesListGrid');
-      if (filtered.length === 0) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">조건에 맞는 보드게임이 없습니다.</div>';
-        return;
-      }
-      grid.innerHTML = filtered.map(g => buildGameCardHtml(g, !!date)).join('');
-    }
-
-    function buildGameCardHtml(g, hasDateContext = false) {
-      const remain = hasDateContext && g.remaining !== undefined ? g.remaining : g.quantity;
-      const canRent = g.available && remain > 0;
-      const badgeClass = canRent ? 'badge-ok' : 'badge-no';
-      const badgeText = !g.available
-        ? '대여 불가'
-        : hasDateContext
-          ? (remain > 0 ? `잔여 ${remain}/${g.quantity}개` : '예약 마감(0개)')
-          : `보유 ${g.quantity}개`;
-
-      const imgHtml = g.imageUrl
-        ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div class="game-thumb-placeholder" style="display:none;">🎲</div>`
-        : `<div class="game-thumb-placeholder">🎲</div>`;
-
-      return `
-        <div class="game-card" onclick="openGameDetail('${escapeHtml(g.gameId)}')">
-          <div class="game-thumb">
-            ${imgHtml}
-            <span class="game-badge ${badgeClass}">${badgeText}</span>
-          </div>
-          <div class="game-body">
-            <div class="game-name">${escapeHtml(g.name)}</div>
-            <div class="game-meta">
-              <span class="meta-pill">👥 ${g.minPlayers}~${g.maxPlayers}명</span>
-              <span class="meta-pill">⏱️ 약 ${g.playTime || 30}분</span>
-            </div>
-            <div class="game-desc">${escapeHtml(g.description || '설명이 등록되지 않은 보드게임입니다.')}</div>
-            <button class="btn ${canRent ? 'btn-soft' : 'btn-outline'} btn-sm full-width"
-              onclick="event.stopPropagation(); goReserveWithGame('${escapeHtml(g.gameId)}')">
-              ${canRent ? '예약 신청하기' : '상세 정보 보기'}
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function openGameDetail(gameId) {
-      const date = document.getElementById('gamesDateCheck').value;
-      const list = date && state.dateGamesCache[date] ? state.dateGamesCache[date] : state.games;
-      const g = list.find(item => item.gameId === gameId) || state.games.find(item => item.gameId === gameId);
-      if (!g) return;
-
-      document.getElementById('detailTitle').textContent = g.name;
-      const imgWrap = document.getElementById('detailImageWrap');
-      imgWrap.innerHTML = g.imageUrl
-        ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.name)}" style="width:100%; height:100%; object-fit:cover;" />`
-        : `<span style="font-size:3.5rem;">🎲</span>`;
-
-      const stockText = g.remaining !== undefined
-        ? `잔여 ${g.remaining}개 / 전체 ${g.quantity}개`
-        : `보유 수량 ${g.quantity}개`;
-
-      document.getElementById('detailMeta').innerHTML = `
-        <span class="meta-pill">👥 권장 ${g.minPlayers}~${g.maxPlayers}명</span>
-        <span class="meta-pill">⏱️ 플레이 약 ${g.playTime || 30}분</span>
-        <span class="meta-pill">📦 ${stockText}</span>
-        <span class="meta-pill">${g.available ? '✅ 대여 가능' : '⛔ 대여 불가'}</span>
-      `;
-      document.getElementById('detailDesc').textContent = g.description || '등록된 상세 설명이 없습니다.';
-
-      const btn = document.getElementById('detailReserveBtn');
-      btn.disabled = !g.available || g.quantity <= 0;
-      btn.onclick = () => {
-        closeModal('gameDetailModal');
-        goReserveWithGame(g.gameId);
-      };
-
-      document.getElementById('gameDetailModal').classList.add('show');
-    }
-
-    function goReserveWithGame(gameId) {
-      switchTab('reserve');
-      selectReserveGameCard(gameId);
-    }
-
-    /* ============================================================
-     *  ③ 예약 신청 화면 (달력 + 카드형 게임 선택 + 주의사항 체크리스트)
-     * ============================================================ */
-    function moveCalendarMonth(delta) {
-      state.calMonth += delta;
-      if (state.calMonth < 0) {
-        state.calMonth = 11;
-        state.calYear--;
-      } else if (state.calMonth > 11) {
-        state.calMonth = 0;
-        state.calYear++;
-      }
-      renderCalendar();
-    }
-
-    function renderCalendar() {
-      const year = state.calYear;
-      const month = state.calMonth;
-      document.getElementById('calMonthTitle').textContent = `${year}년 ${month + 1}월`;
-
-      const dateMap = {};
-      state.dates.forEach(d => { dateMap[d.date] = d; });
-      const todayStr = state.config ? state.config.today : '';
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const lastDate = new Date(year, month + 1, 0).getDate();
-
-      let html = '';
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-day empty"></div>`;
+        } catch (e) {}
       }
 
-      for (let day = 1; day <= lastDate; day++) {
-        const yyyy = String(year);
-        const mm = String(month + 1).padStart(2, '0');
-        const dd = String(day).padStart(2, '0');
-        const dateStr = `${yyyy}-${mm}-${dd}`;
-        const info = dateMap[dateStr];
-        const isSelected = state.selectedDate === dateStr;
-
-        if (info && info.open) {
-          html += `
-            <button type="button" class="cal-day open ${isSelected ? 'selected' : ''}"
-              onclick="selectCalendarDate('${dateStr}')">
-              <span>${day}</span>
-              <span class="cal-day-tag">가능</span>
-            </button>
-          `;
-        } else {
-          let tag = '불가';
-          if (dateStr === todayStr) tag = '당일';
-          else if (info && info.reason && info.reason.includes('마감')) tag = '마감';
-          html += `
-            <div class="cal-day disabled" title="${info ? escapeHtml(info.reason) : '예약 불가 날짜'}">
-              <span>${day}</span>
-              <span class="cal-day-tag">${tag}</span>
-            </div>
-          `;
-        }
-      }
-
-      document.getElementById('calDaysGrid').innerHTML = html;
-    }
-
-    async function selectCalendarDate(dateStr) {
-      state.selectedDate = dateStr;
-      document.getElementById('resSelectedDate').value = dateStr;
-      renderCalendar();
-
-      const info = state.dates.find(d => d.date === dateStr);
-      const hint = document.getElementById('resDateHint');
-      hint.textContent = info
-        ? `✅ 선택된 날짜: ${dateStr} (${info.weekday}요일) · 예약 마감: ${info.deadlineAt} 까지`
-        : `✅ 선택된 날짜: ${dateStr}`;
-
-      try {
-        const status = await callApi('getDateStatus', [dateStr], { loadingText: '선택한 날짜의 보드게임 잔여 수량 확인 중...' });
-        state.dateGamesCache[dateStr] = status.games || [];
-        renderReserveGameCards(status.games || [], true);
-      } catch (e) {
-        renderReserveGameCards(state.games, false);
-      }
-      updateReserveButtonState();
-    }
-
-    function renderReserveGameCards(gamesList, hasDate) {
-      const grid = document.getElementById('resGamesCardGrid');
-      if (!gamesList || gamesList.length === 0) {
-        grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;">등록된 보드게임이 없습니다.</div>';
-        return;
-      }
-
-      // 선택되어 있던 게임이 해당 날짜에 품절되었으면 선택 해제
-      if (state.selectedGameId) {
-        const cur = gamesList.find(g => g.gameId === state.selectedGameId);
-        const curRemain = cur ? (hasDate && cur.remaining !== undefined ? cur.remaining : cur.quantity) : 0;
-        if (!cur || !cur.available || curRemain <= 0) {
-          state.selectedGameId = '';
-          document.getElementById('resSelectedGameId').value = '';
-        }
-      }
-
-      grid.innerHTML = gamesList.map(g => {
-        const remain = hasDate && g.remaining !== undefined ? g.remaining : g.quantity;
-        const disabled = !g.available || remain <= 0;
-        const selected = state.selectedGameId === g.gameId && !disabled;
-
+      /* ---------- ① 홈 & ② 보드게임 목록 ---------- */
+      function buildGameCardHtml(g) {
+        const canRent = g.available && g.quantity > 0;
         const imgHtml = g.imageUrl
-          ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.name)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span style="font-size:2rem; display:none;">🎲</span>`
-          : `<span style="font-size:2rem;">🎲</span>`;
-
-        const stockLabel = !g.available
-          ? '대여 불가'
-          : hasDate
-            ? (remain > 0 ? `잔여 ${remain}개` : '예약 마감')
-            : `보유 ${g.quantity}개`;
+          ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" /><div class="game-thumb-placeholder" style="display:none;">🎲</div>`
+          : `<div class="game-thumb-placeholder">🎲</div>`;
 
         return `
-          <div class="select-game-card ${selected ? 'selected' : ''} ${disabled ? 'disabled' : ''}"
-            onclick="${disabled ? '' : `selectReserveGameCard('${escapeHtml(g.gameId)}')`}">
-            <div class="select-card-thumb">
+          <div class="game-card" data-game-id="${escapeHtml(g.gameId)}">
+            <div class="game-thumb">
               ${imgHtml}
-              <div class="select-check-mark">✓</div>
-              <span class="game-badge ${disabled ? 'badge-no' : 'badge-ok'}" style="top:6px; right:6px; font-size:0.7rem; padding:3px 7px;">
-                ${stockLabel}
-              </span>
+              <span class="game-badge ${canRent ? 'badge-ok' : 'badge-no'}">${canRent ? `보유 ${g.quantity}개` : '대여 불가'}</span>
             </div>
-            <div class="select-card-body">
-              <div class="select-card-title">${escapeHtml(g.name)}</div>
-              <div class="select-card-sub">👥 ${g.minPlayers}~${g.maxPlayers}명 · ⏱️ ${g.playTime || 30}분</div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      updateSelectedGameHint();
-    }
-
-    function selectReserveGameCard(gameId) {
-      const list = state.selectedDate && state.dateGamesCache[state.selectedDate]
-        ? state.dateGamesCache[state.selectedDate]
-        : state.games;
-      const g = list.find(item => item.gameId === gameId);
-      if (!g) return;
-      const remain = state.selectedDate && g.remaining !== undefined ? g.remaining : g.quantity;
-      if (!g.available || remain <= 0) return;
-
-      state.selectedGameId = gameId;
-      document.getElementById('resSelectedGameId').value = gameId;
-      renderReserveGameCards(list, !!state.selectedDate);
-      updateReserveButtonState();
-    }
-
-    function updateSelectedGameHint() {
-      const hint = document.getElementById('resGameStockHint');
-      if (!state.selectedGameId) {
-        hint.textContent = '위 카드 중 예약할 보드게임을 클릭해 선택하세요.';
-        return;
-      }
-      const list = state.selectedDate && state.dateGamesCache[state.selectedDate]
-        ? state.dateGamesCache[state.selectedDate]
-        : state.games;
-      const g = list.find(item => item.gameId === state.selectedGameId);
-      if (!g) return;
-
-      if (state.selectedDate && g.remaining !== undefined) {
-        hint.textContent = `✅ 선택된 게임: ${g.name} (${state.selectedDate} 잔여 ${g.remaining}개 / 전체 ${g.quantity}개)`;
-      } else {
-        hint.textContent = `✅ 선택된 게임: ${g.name} (달력에서 날짜를 선택하면 잔여 수량을 확인할 수 있습니다)`;
-      }
-    }
-
-    function checkAllRules() {
-      document.querySelectorAll('.rule-chk').forEach(chk => { chk.checked = true; });
-      updateReserveButtonState();
-    }
-
-    function areAllRulesChecked() {
-      const chks = [...document.querySelectorAll('.rule-chk')];
-      return chks.length > 0 && chks.every(c => c.checked);
-    }
-
-    function updateReserveButtonState() {
-      const btn = document.getElementById('btnSubmitReserve');
-      const hasDate = !!state.selectedDate;
-      const hasGame = !!state.selectedGameId;
-      const rulesOk = areAllRulesChecked();
-
-      if (hasDate && hasGame && rulesOk) {
-        btn.disabled = false;
-        btn.textContent = '예약 신청하기';
-      } else {
-        btn.disabled = true;
-        if (!hasDate) btn.textContent = '1단계: 달력에서 대여 날짜를 선택해 주세요';
-        else if (!hasGame) btn.textContent = '2단계: 보드게임 카드를 선택해 주세요';
-        else btn.textContent = '4단계: 주의사항 체크리스트에 모두 동의해 주세요';
-      }
-    }
-
-    function buildStudentId(grade, cls, num) {
-      const g = String(grade).trim();
-      const c = String(cls).trim().padStart(2, '0');
-      const n = String(num).trim().padStart(2, '0');
-      return `${g}-${c}-${n}`;
-    }
-
-    async function submitReservation(e) {
-      e.preventDefault();
-      const btn = document.getElementById('btnSubmitReserve');
-      if (btn.disabled) return;
-
-      const rentalDate = state.selectedDate;
-      const gameId = state.selectedGameId;
-      if (!rentalDate || !gameId || !areAllRulesChecked()) {
-        updateReserveButtonState();
-        return;
-      }
-
-      const grade = document.getElementById('resGrade').value;
-      const cls = document.getElementById('resClass').value;
-      const num = document.getElementById('resNumber').value;
-      const studentName = document.getElementById('resStudentName').value.trim();
-
-      const studentId = buildStudentId(grade, cls, num);
-      const alertBox = document.getElementById('reserveAlert');
-      alertBox.style.display = 'none';
-
-      btn.disabled = true;
-      try {
-        const res = await callApi('createReservation', [{
-          studentId,
-          studentName,
-          gameId,
-          rentalDate
-        }], { loadingText: '예약을 등록하는 중...', suppressGlobalError: true });
-
-        delete state.dateGamesCache[rentalDate];
-
-        alertBox.className = 'alert-box alert-success';
-        alertBox.innerHTML = `
-          ✅ <strong>예약 신청이 완료되었습니다!</strong><br/>
-          · 예약번호: ${escapeHtml(res.reservationId)}<br/>
-          · 게임명: ${escapeHtml(res.gameName)}<br/>
-          · 대여일: ${escapeHtml(res.rentalDate)} (상태: ${escapeHtml(res.status)})<br/>
-          · 학번/이름: ${escapeHtml(res.studentId)} ${escapeHtml(res.studentName)}
-        `;
-        alertBox.style.display = 'block';
-        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-        // 조회 화면 입력값 자동 채우기 편의 제공
-        document.getElementById('myGrade').value = grade;
-        document.getElementById('myClass').value = cls;
-        document.getElementById('myNumber').value = num;
-        document.getElementById('myStudentName').value = studentName;
-
-        // 체크리스트 초기화 및 선택한 날짜 재고 갱신
-        document.querySelectorAll('.rule-chk').forEach(chk => { chk.checked = false; });
-        await selectCalendarDate(rentalDate);
-      } catch (err) {
-        alertBox.className = 'alert-box alert-error';
-        alertBox.textContent = '⚠️ ' + (err.message || '예약 신청에 실패했습니다.');
-        alertBox.style.display = 'block';
-        alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      } finally {
-        updateReserveButtonState();
-      }
-    }
-
-    /* ============================================================
-     *  ④ 내 예약 확인 및 취소
-     * ============================================================ */
-    async function lookupMyReservations(e) {
-      if (e) e.preventDefault();
-      const grade = document.getElementById('myGrade').value;
-      const cls = document.getElementById('myClass').value;
-      const num = document.getElementById('myNumber').value;
-      const studentName = document.getElementById('myStudentName').value.trim();
-      const studentId = buildStudentId(grade, cls, num);
-
-      const container = document.getElementById('myReservationsResult');
-      try {
-        const list = await callApi('getMyReservations', [studentId, studentName], {
-          loadingText: '예약 내역을 조회하는 중...'
-        });
-
-        if (!list || list.length === 0) {
-          container.innerHTML = `
-            <div class="empty-state">
-              <strong>${escapeHtml(studentId)} ${escapeHtml(studentName)}</strong> 학생의 예약 내역이 없습니다.
-            </div>
-          `;
-          return;
-        }
-
-        container.innerHTML = `
-          <div class="res-list">
-            ${list.map(r => {
-              const badgeCls = getStatusBadgeClass(r.status);
-              let extraInfo = '';
-              if (r.rentedAt) extraInfo += ` · 대여: ${r.rentedAt}`;
-              if (r.returnedAt) extraInfo += ` · 반납: ${r.returnedAt}${r.isLate ? ' (지각반납)' : ''}`;
-              if (r.conditionStatus && r.conditionStatus !== '확인대기') {
-                extraInfo += ` · 구성품: ${r.conditionStatus}`;
-              }
-              if (r.adminNote) {
-                extraInfo += ` · 안내: ${r.adminNote}`;
-              }
-
-              return `
-                <div class="res-item">
-                  <div class="res-info">
-                    <h4>
-                      ${escapeHtml(r.gameName)}
-                      <span class="status-pill ${badgeCls}">${escapeHtml(r.status)}</span>
-                    </h4>
-                    <div class="res-sub">
-                      대여일: <strong>${escapeHtml(r.rentalDate)}</strong> · 예약번호: ${escapeHtml(r.reservationId)}${escapeHtml(extraInfo)}
-                    </div>
-                  </div>
-                  <div>
-                    ${r.canCancel
-                      ? `<button class="btn btn-danger btn-sm" onclick="cancelMyReservation('${escapeHtml(r.reservationId)}', '${escapeHtml(studentId)}', '${escapeHtml(studentName)}')">예약 취소</button>`
-                      : `<span style="font-size:0.8rem; color:var(--text-sub);">${r.status === '대기' || r.status === '승인' ? '당일 취소 불가' : ''}</span>`
-                    }
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-      } catch (err) {
-        container.innerHTML = '';
-      }
-    }
-
-    async function cancelMyReservation(reservationId, studentId, studentName) {
-      if (!confirm('정말 이 예약을 취소하시겠습니까?')) return;
-      try {
-        await callApi('cancelReservation', [reservationId, studentId, studentName], {
-          loadingText: '예약을 취소하는 중...'
-        });
-        alert('예약이 취소되었습니다.');
-        state.dateGamesCache = {};
-        await lookupMyReservations();
-      } catch (err) {}
-    }
-
-    /* ============================================================
-     *  ⑤ 관리자 페이지 기능
-     * ============================================================ */
-    async function loginAdmin(e) {
-      e.preventDefault();
-      const pass = document.getElementById('adminPassInput').value.trim();
-      const errBox = document.getElementById('adminLoginError');
-      errBox.style.display = 'none';
-
-      try {
-        const res = await callApi('checkAdmin', [pass], {
-          loadingText: '관리자 권한 확인 중...',
-          suppressGlobalError: true
-        });
-        if (!res || !res.isAdmin) {
-          errBox.textContent = '⚠️ 관리자 비밀번호가 올바르지 않습니다.';
-          errBox.style.display = 'block';
-          return;
-        }
-        state.adminKey = pass;
-        state.isAdmin = true;
-        sessionStorage.setItem('bg_admin_key', pass);
-        document.getElementById('adminPassInput').value = '';
-        showAdminDashboard();
-        await refreshAdminAll();
-      } catch (err) {
-        errBox.textContent = '⚠️ ' + (err.message || '인증 중 오류가 발생했습니다.');
-        errBox.style.display = 'block';
-      }
-    }
-
-    function showAdminDashboard() {
-      document.getElementById('adminLoginBox').style.display = 'none';
-      document.getElementById('adminDashboard').style.display = 'block';
-    }
-
-    function logoutAdmin() {
-      state.adminKey = '';
-      state.isAdmin = false;
-      sessionStorage.removeItem('bg_admin_key');
-      document.getElementById('adminDashboard').style.display = 'none';
-      document.getElementById('adminLoginBox').style.display = 'block';
-    }
-
-    function switchAdminSubtab(sub) {
-      document.querySelectorAll('.subtab-btn').forEach(b => {
-        b.classList.toggle('active', b.dataset.sub === sub);
-      });
-      document.querySelectorAll('.admin-sub').forEach(el => {
-        el.style.display = el.id === 'admin-sub-' + sub ? 'block' : 'none';
-      });
-    }
-
-    function getStaffName() {
-      return document.getElementById('adminStaffName').value.trim() || '학생회';
-    }
-
-    async function refreshAdminAll() {
-      if (!state.isAdmin) return;
-      setLoading(true, '관리자 데이터를 동기화하는 중...');
-      try {
-        await Promise.all([
-          loadAdminReservations(true),
-          loadAdminRentals(true),
-          loadAdminOverdue(true),
-          reloadGamesData(true)
-        ]);
-      } finally {
-        setLoading(false);
-      }
-    }
-
-    function resetAdminResFilter() {
-      document.getElementById('admResDate').value = '';
-      document.getElementById('admResStatus').value = '';
-      document.getElementById('admResQuery').value = '';
-      loadAdminReservations();
-    }
-
-    async function loadAdminReservations(silent = false) {
-      const filter = {
-        date: document.getElementById('admResDate').value,
-        status: document.getElementById('admResStatus').value,
-        studentQuery: document.getElementById('admResQuery').value.trim()
-      };
-      try {
-        const rows = await callApi('adminListReservations', [filter, state.adminKey], { silent });
-        state.adminReservations = rows || [];
-        renderAdminReservationsTable();
-      } catch (e) {}
-    }
-
-    function renderAdminReservationsTable() {
-      const tbody = document.getElementById('admResTableBody');
-      if (state.adminReservations.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--text-sub);">조회된 예약 내역이 없습니다.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = state.adminReservations.map(r => {
-        const badgeCls = getStatusBadgeClass(r.status);
-        let actions = '';
-        if (r.status === '대기') {
-          actions += `<button class="btn btn-success btn-sm" onclick="adminChangeStatus('${r.reservationId}', '승인')">승인</button>`;
-          actions += `<button class="btn btn-danger btn-sm" onclick="adminRejectReservation('${r.reservationId}')">거절</button>`;
-        }
-        if (r.status === '승인' || r.status === '대기') {
-          actions += `<button class="btn btn-primary btn-sm" onclick="adminDoCheckOut('${r.reservationId}')">대여 완료</button>`;
-        }
-        if (r.status === '대여중' && r.rentalId) {
-          actions += `<button class="btn btn-secondary btn-sm" onclick="adminDoCheckIn('${r.rentalId}')">반납 완료</button>`;
-        }
-        if (r.status === '거절' || r.status === '취소') {
-          actions += `<button class="btn btn-outline btn-sm" onclick="adminChangeStatus('${r.reservationId}', '승인')">재승인</button>`;
-        }
-
-        return `
-          <tr>
-            <td><strong>${escapeHtml(r.rentalDate)}</strong></td>
-            <td>${escapeHtml(r.gameName)}</td>
-            <td>${escapeHtml(r.studentId)} ${escapeHtml(r.studentName)}</td>
-            <td><span class="status-pill ${badgeCls}">${escapeHtml(r.status)}</span></td>
-            <td style="max-width:160px; color:var(--text-sub);">${escapeHtml(r.adminNote || '-')}</td>
-            <td><div class="action-group">${actions || '-'}</div></td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function adminChangeStatus(reservationId, nextStatus, note = '') {
-      try {
-        await callApi('adminUpdateReservationStatus', [reservationId, nextStatus, note, state.adminKey], {
-          loadingText: `예약 상태를 '${nextStatus}'(으)로 변경 중...`
-        });
-        await loadAdminReservations();
-      } catch (e) {}
-    }
-
-    async function adminRejectReservation(reservationId) {
-      const reason = prompt('거절 사유를 입력하세요 (학생에게 표시됩니다, 생략 가능):', '');
-      if (reason === null) return;
-      await adminChangeStatus(reservationId, '거절', reason);
-    }
-
-    async function adminDoCheckOut(reservationId) {
-      if (!confirm('학생에게 보드게임을 전달했습니까? 대여 완료 처리합니다.')) return;
-      try {
-        await callApi('adminCheckOut', [reservationId, getStaffName(), state.adminKey], {
-          loadingText: '대여 완료 처리 중...'
-        });
-        await refreshAdminAll();
-      } catch (e) {}
-    }
-
-    function resetAdminRentFilter() {
-      document.getElementById('admRentDate').value = '';
-      document.getElementById('admRentStatus').value = '';
-      document.getElementById('admCondStatus').value = '';
-      loadAdminRentals();
-    }
-
-    async function loadAdminRentals(silent = false) {
-      const filter = {
-        date: document.getElementById('admRentDate').value,
-        status: document.getElementById('admRentStatus').value,
-        conditionStatus: document.getElementById('admCondStatus').value
-      };
-      try {
-        const rows = await callApi('adminListRentals', [filter, state.adminKey], { silent });
-        state.adminRentals = rows || [];
-        renderAdminRentalsTable();
-      } catch (e) {}
-    }
-
-    function renderAdminRentalsTable() {
-      const tbody = document.getElementById('admRentTableBody');
-      if (state.adminRentals.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:28px; color:var(--text-sub);">대여/반납 기록이 없습니다.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = state.adminRentals.map(r => {
-        const rentBadge = r.status === '반납완료'
-          ? (r.isLate ? '<span class="status-pill badge-warn">반납완료(지각)</span>' : '<span class="status-pill badge-ok">반납완료</span>')
-          : (r.overdue ? '<span class="status-pill badge-no">미반납(연체중)</span>' : '<span class="status-pill badge-info">대여중</span>');
-
-        const condBadgeCls = r.conditionStatus === '정상' ? 'badge-ok'
-          : (r.conditionStatus === '분실' || r.conditionStatus === '훼손') ? 'badge-no' : 'badge-gray';
-
-        return `
-          <tr>
-            <td>${escapeHtml(r.rentalDate)}</td>
-            <td><strong>${escapeHtml(r.gameName)}</strong></td>
-            <td>${escapeHtml(r.studentId)} ${escapeHtml(r.studentName)}</td>
-            <td style="font-size:0.8rem;">
-              대여: ${escapeHtml(r.rentedAt || '-')}<br/>
-              반납: ${escapeHtml(r.returnedAt || '-')}
-            </td>
-            <td>${rentBadge}</td>
-            <td>
-              <span class="status-pill ${condBadgeCls}">${escapeHtml(r.conditionStatus)}</span>
-              ${r.conditionNote ? `<div style="font-size:0.78rem; color:var(--accent-rose); margin-top:3px;">${escapeHtml(r.conditionNote)}</div>` : ''}
-            </td>
-            <td>
-              <div class="action-group">
-                ${r.status === '대여중'
-                  ? `<button class="btn btn-primary btn-sm" onclick="adminDoCheckIn('${r.rentalId}')">반납 완료</button>`
-                  : ''}
-                <button class="btn btn-outline btn-sm" onclick="openConditionModal('${r.rentalId}')">구성품 기록</button>
+            <div class="game-body">
+              <div class="game-name">${escapeHtml(g.name)}</div>
+              <div class="game-meta">
+                <span class="meta-pill">👥 ${g.minPlayers}~${g.maxPlayers}명</span>
+                <span class="meta-pill">⏱️ ${g.playTime || 30}분</span>
               </div>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function adminDoCheckIn(rentalId) {
-      if (!confirm('반납함 회수 및 반납 완료 처리를 진행할까요?')) return;
-      try {
-        await callApi('adminCheckIn', [rentalId, getStaffName(), state.adminKey], {
-          loadingText: '반납 완료 처리 중...'
-        });
-        await refreshAdminAll();
-      } catch (e) {}
-    }
-
-    function openConditionModal(rentalId) {
-      const r = state.adminRentals.find(item => item.rentalId === rentalId);
-      if (!r) return;
-      document.getElementById('condRentalId').value = r.rentalId;
-      document.getElementById('condTargetInfo').textContent =
-        `${r.rentalDate} · ${r.gameName} (${r.studentId} ${r.studentName})`;
-      document.getElementById('condStatusSelect').value = r.conditionStatus || '정상';
-      document.getElementById('condNoteInput').value = r.conditionNote || '';
-      document.getElementById('condModal').classList.add('show');
-    }
-
-    async function submitConditionCheck(e) {
-      e.preventDefault();
-      const rentalId = document.getElementById('condRentalId').value;
-      const condStatus = document.getElementById('condStatusSelect').value;
-      const condNote = document.getElementById('condNoteInput').value.trim();
-
-      try {
-        await callApi('adminCheckCondition', [rentalId, condStatus, condNote, getStaffName(), state.adminKey], {
-          loadingText: '구성품 확인 결과를 저장하는 중...'
-        });
-        closeModal('condModal');
-        await loadAdminRentals();
-      } catch (err) {}
-    }
-
-    async function loadAdminOverdue(silent = false) {
-      try {
-        const rows = await callApi('adminListOverdueRentals', [state.adminKey], { silent });
-        state.adminOverdue = rows || [];
-        const tbody = document.getElementById('admOverdueTableBody');
-        if (state.adminOverdue.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--text-sub);">현재 미반납된 보드게임이 없습니다. 🎉</td></tr>';
-          return;
-        }
-        tbody.innerHTML = state.adminOverdue.map(r => `
-          <tr>
-            <td>${escapeHtml(r.rentalDate)}</td>
-            <td>${escapeHtml(r.dueAt)}</td>
-            <td><strong>${escapeHtml(r.gameName)}</strong></td>
-            <td>${escapeHtml(r.studentId)} ${escapeHtml(r.studentName)}</td>
-            <td>
-              ${r.overdue
-                ? `<span class="status-pill badge-no">마감 초과 (${r.overdueMinutes}분 경과)</span>`
-                : `<span class="status-pill badge-info">대여 중 (마감 전)</span>`
-              }
-            </td>
-            <td>
-              <button class="btn btn-primary btn-sm" onclick="adminDoCheckIn('${r.rentalId}')">반납 처리</button>
-            </td>
-          </tr>
-        `).join('');
-      } catch (e) {}
-    }
-
-    async function reloadGamesData(silent = false) {
-      const games = await callApi('listGames', [], { silent });
-      state.games = games || [];
-      state.dateGamesCache = {};
-      try {
-        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-        if (cached) {
-          cached.games = state.games;
-          localStorage.setItem(CACHE_KEY, JSON.stringify(cached));
-        }
-      } catch (e) {}
-      renderHome();
-      renderGamesList();
-      renderReserveGameCards(state.games, false);
-      renderAdminGamesTable();
-    }
-
-    function renderAdminGamesTable() {
-      const tbody = document.getElementById('admGamesTableBody');
-      if (state.games.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:28px; color:var(--text-sub);">등록된 보드게임이 없습니다.</td></tr>';
-        return;
+              <div class="game-desc">${escapeHtml(g.description || '')}</div>
+              <button type="button" class="btn ${canRent ? 'btn-soft' : 'btn-outline'} btn-sm full-width">
+                ${canRent ? '날짜 선택 및 예약' : '상세 보기'}
+              </button>
+            </div>
+          </div>`;
       }
-      tbody.innerHTML = state.games.map(g => `
-        <tr>
-          <td><strong>${escapeHtml(g.name)}</strong></td>
-          <td>${g.minPlayers}~${g.maxPlayers}명 / ${g.playTime || 30}분</td>
-          <td>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="changeGameStock('${g.gameId}', ${g.quantity - 1})">-</button>
-              <strong style="min-width:24px; text-align:center;">${g.quantity}</strong>
-              <button class="btn btn-outline btn-sm" onclick="changeGameStock('${g.gameId}', ${g.quantity + 1})">+</button>
-            </div>
-          </td>
-          <td>
-            <button class="btn btn-sm ${g.available ? 'btn-success' : 'btn-danger'}"
-              onclick="toggleGameAvail('${g.gameId}', ${!g.available})">
-              ${g.available ? '대여 가능' : '대여 불가'}
-            </button>
-          </td>
-          <td>
-            <div class="action-group">
-              <button class="btn btn-outline btn-sm" onclick="openGameFormModal('${g.gameId}')">수정</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteAdminGame('${g.gameId}', '${escapeHtml(g.name)}')">삭제</button>
-            </div>
-          </td>
-        </tr>
-      `).join('');
-    }
 
-    function openGameFormModal(gameId = '') {
-      const isEdit = !!gameId;
-      document.getElementById('gameModalTitle').textContent = isEdit ? '보드게임 정보 수정' : '새 보드게임 등록';
-      if (isEdit) {
+      function renderHome() {
+        $('homeTotalGames').textContent = state.games.length;
+        $('homeAvailableGames').textContent = state.games.filter(g => g.available && g.quantity > 0).length;
+
+        const openDates = state.dates.filter(d => d.open);
+        const todayInfo = state.dates.find(d => state.config && d.date === state.config.today);
+
+        if (todayInfo?.open) {
+          $('homeTodayStatus').textContent = '오늘 예약 가능';
+          $('homeNextReservable').textContent = `마감: ${todayInfo.deadlineAt}`;
+        } else {
+          $('homeTodayStatus').textContent = '오늘 예약 마감';
+          $('homeNextReservable').textContent = openDates.length ? `다음 가능일: ${openDates[0].date} (${openDates[0].weekday})` : '예약 가능일 없음';
+        }
+
+        $('homeGamesGrid').innerHTML = state.games.length
+          ? state.games.map(buildGameCardHtml).join('')
+          : '<div class="empty-state" style="grid-column:1/-1;">등록된 보드게임이 없습니다.</div>';
+      }
+
+      function renderGamesList() {
+        const kw = $('gameSearchInput').value.trim().toLowerCase();
+        const pf = $('gamePlayersFilter').value;
+        const af = $('gameAvailFilter').value;
+
+        const filtered = state.games.filter(g => {
+          if (kw && !`${g.name} ${g.description || ''}`.toLowerCase().includes(kw)) return false;
+          if (pf !== 'all') {
+            const p = Number(pf);
+            if (p === 5 ? g.maxPlayers < 5 : (g.minPlayers > p || g.maxPlayers < p)) return false;
+          }
+          if (af === 'available' && (!g.available || g.quantity <= 0)) return false;
+          return true;
+        });
+
+        $('gamesListGrid').innerHTML = filtered.length
+          ? filtered.map(buildGameCardHtml).join('')
+          : '<div class="empty-state" style="grid-column:1/-1;">조건에 맞는 보드게임이 없습니다.</div>';
+      }
+
+      /* ---------- 모달: 보드게임 달력 + 예약 ---------- */
+      async function openGameReserveModal(gameId) {
         const g = state.games.find(item => item.gameId === gameId);
         if (!g) return;
-        document.getElementById('editGameId').value = g.gameId;
-        document.getElementById('editGameName').value = g.name;
-        document.getElementById('editGameDesc').value = g.description || '';
-        document.getElementById('editGameImg').value = g.imageUrl || '';
-        document.getElementById('editGameMin').value = g.minPlayers;
-        document.getElementById('editGameMax').value = g.maxPlayers;
-        document.getElementById('editGameTime').value = g.playTime || 30;
-        document.getElementById('editGameQty').value = g.quantity;
-        document.getElementById('editGameAvail').value = String(g.available);
-      } else {
-        document.getElementById('editGameId').value = '';
-        document.getElementById('editGameName').value = '';
-        document.getElementById('editGameDesc').value = '';
-        document.getElementById('editGameImg').value = '';
-        document.getElementById('editGameMin').value = 2;
-        document.getElementById('editGameMax').value = 4;
-        document.getElementById('editGameTime').value = 30;
-        document.getElementById('editGameQty').value = 1;
-        document.getElementById('editGameAvail').value = 'true';
+
+        Object.assign(state, { modalGame: g, modalSelectedDate: '', modalCalDays: [] });
+        $('modalGameTitle').textContent = g.name;
+        $('modalGameImageWrap').innerHTML = g.imageUrl
+          ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.name)}" style="width:100%;height:100%;object-fit:cover;" />`
+          : `<span style="font-size:3.5rem;">🎲</span>`;
+        $('modalGameMeta').innerHTML = `
+          <span class="meta-pill">👥 ${g.minPlayers}~${g.maxPlayers}명</span>
+          <span class="meta-pill">⏱️ ${g.playTime || 30}분</span>
+          <span class="meta-pill">📦 보유 ${g.quantity}개</span>`;
+        $('modalGameDesc').textContent = g.description || '';
+        $('modalReserveAlert').style.display = 'none';
+        $$('.modal-rule-chk').forEach(c => { c.checked = false; });
+        $('modalDateStatusText').textContent = '달력을 불러오는 중...';
+        updateModalSubmitBtn();
+
+        if (state.config?.today) {
+          const [y, m] = state.config.today.split('-');
+          state.modalCalYear = Number(y);
+          state.modalCalMonth = Number(m) - 1;
+        }
+
+        openModal('gameReserveModal');
+        renderModalCalendar();
+
+        try {
+          const res = await callApi('getGameCalendar', [gameId], { silent: true });
+          state.modalCalDays = res.days || [];
+          const firstOpen = state.modalCalDays.find(d => d.open);
+          if (firstOpen) {
+            const [y, m] = firstOpen.date.split('-');
+            state.modalCalYear = Number(y);
+            state.modalCalMonth = Number(m) - 1;
+          }
+          renderModalCalendar();
+          $('modalDateStatusText').textContent = firstOpen ? '초록색 날짜를 선택해 주세요.' : '현재 예약 가능한 날짜가 없습니다.';
+        } catch (e) {
+          $('modalDateStatusText').textContent = '날짜 정보를 불러오지 못했습니다.';
+        }
       }
-      document.getElementById('gameFormModal').classList.add('show');
-    }
 
-    async function saveAdminGame(e) {
-      e.preventDefault();
-      const payload = {
-        gameId: document.getElementById('editGameId').value || undefined,
-        name: document.getElementById('editGameName').value.trim(),
-        description: document.getElementById('editGameDesc').value.trim(),
-        imageUrl: document.getElementById('editGameImg').value.trim(),
-        minPlayers: Number(document.getElementById('editGameMin').value),
-        maxPlayers: Number(document.getElementById('editGameMax').value),
-        playTime: Number(document.getElementById('editGameTime').value),
-        quantity: Number(document.getElementById('editGameQty').value),
-        available: document.getElementById('editGameAvail').value === 'true'
-      };
+      function renderModalCalendar() {
+        const { modalCalYear: y, modalCalMonth: m, modalSelectedDate: sel } = state;
+        $('modalCalMonthTitle').textContent = `${y}년 ${m + 1}월`;
 
-      try {
-        await callApi('adminSaveGame', [payload, state.adminKey], { loadingText: '보드게임 정보를 저장하는 중...' });
-        closeModal('gameFormModal');
-        await reloadGamesData();
-      } catch (err) {}
-    }
+        const dayMap = Object.fromEntries(state.modalCalDays.map(d => [d.date, d]));
+        const firstDay = new Date(y, m, 1).getDay();
+        const lastDate = new Date(y, m + 1, 0).getDate();
+        const cells = Array(firstDay).fill('<div class="cal-day empty"></div>');
 
-    async function changeGameStock(gameId, newQty) {
-      if (newQty < 0) return;
-      try {
-        await callApi('adminSetStock', [gameId, newQty, state.adminKey], { loadingText: '수량 변경 중...' });
-        await reloadGamesData();
-      } catch (err) {}
-    }
-
-    async function toggleGameAvail(gameId, nextAvail) {
-      try {
-        await callApi('adminSetGameAvailability', [gameId, nextAvail, state.adminKey], { loadingText: '대여 상태 변경 중...' });
-        await reloadGamesData();
-      } catch (err) {}
-    }
-
-    async function deleteAdminGame(gameId, name) {
-      if (!confirm(`'${name}' 보드게임을 정말 삭제하시겠습니까?\n(진행 중인 예약이나 대여 내역이 있으면 삭제되지 않습니다.)`)) return;
-      try {
-        await callApi('adminDeleteGame', [gameId, state.adminKey], { loadingText: '삭제 처리 중...' });
-        await reloadGamesData();
-      } catch (err) {}
-    }
-
-    /* ============================================================
-     *  공통 헬퍼
-     * ============================================================ */
-    function getStatusBadgeClass(status) {
-      switch (status) {
-        case '승인':
-        case '반납완료': return 'badge-ok';
-        case '대기': return 'badge-warn';
-        case '대여중': return 'badge-info';
-        case '거절':
-        case '취소':
-        case '미수령': return 'badge-no';
-        default: return 'badge-gray';
+        for (let day = 1; day <= lastDate; day++) {
+          const dateStr = `${y}-${String(m + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const info = dayMap[dateStr];
+          if (info?.open) {
+            cells.push(`<button type="button" class="cal-day open${sel === dateStr ? ' selected' : ''}" data-cal-date="${dateStr}"><span>${day}</span><span class="cal-day-tag">${info.remaining}개</span></button>`);
+          } else if (info?.reason === '예약 마감') {
+            cells.push(`<div class="cal-day soldout"><span>${day}</span><span class="cal-day-tag">마감</span></div>`);
+          } else {
+            cells.push(`<div class="cal-day disabled"><span>${day}</span><span class="cal-day-tag">불가</span></div>`);
+          }
+        }
+        $('modalCalDaysGrid').innerHTML = cells.join('');
       }
-    }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('show');
-    }
+      function updateModalSubmitBtn() {
+        const btn = $('btnModalReserve');
+        const allChecked = $$('.modal-rule-chk').every(c => c.checked);
+        btn.disabled = !(state.modalSelectedDate && allChecked);
+        btn.textContent = btn.disabled
+          ? (!state.modalSelectedDate ? '달력에서 예약할 날짜를 선택해 주세요' : '주의사항을 모두 체크해 주세요')
+          : '예약 신청하기';
+      }
 
-    function closeModalOnBackdrop(e, id) {
-      if (e.target.id === id) closeModal(id);
-    }
+      async function submitModalReservation(e) {
+        e.preventDefault();
+        const btn = $('btnModalReserve');
+        if (btn.disabled || !state.modalGame || !state.modalSelectedDate) return;
 
-    function escapeHtml(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
+        const grade = $('modalGrade').value;
+        const cls = $('modalClass').value;
+        const num = $('modalNumber').value;
+        const studentName = $('modalStudentName').value.trim();
+        const studentId = buildStudentId(grade, cls, num);
+
+        const alertBox = $('modalReserveAlert');
+        alertBox.style.display = 'none';
+        btn.disabled = true;
+
+        try {
+          const res = await callApi('createReservation', [{
+            studentId, studentName, gameId: state.modalGame.gameId, rentalDate: state.modalSelectedDate
+          }], { loadingText: '예약 신청 중...', suppressGlobalError: true });
+
+          alertBox.className = 'alert-box alert-success';
+          alertBox.innerHTML = `✅ <strong>예약 완료!</strong> (${escapeHtml(res.rentalDate)} · ${escapeHtml(res.gameName)} · ${escapeHtml(res.status)})`;
+          alertBox.style.display = 'block';
+
+          $('myGrade').value = grade;
+          updateClassOptions('myGrade', 'myClass', cls);
+          $('myNumber').value = num;
+          $('myStudentName').value = studentName;
+
+          const calRes = await callApi('getGameCalendar', [state.modalGame.gameId], { silent: true });
+          state.modalCalDays = calRes.days || [];
+          state.modalSelectedDate = '';
+          $$('.modal-rule-chk').forEach(c => { c.checked = false; });
+          renderModalCalendar();
+        } catch (err) {
+          alertBox.className = 'alert-box alert-error';
+          alertBox.textContent = '⚠️ ' + (err.message || '예약에 실패했습니다.');
+          alertBox.style.display = 'block';
+        } finally {
+          updateModalSubmitBtn();
+        }
+      }
+
+      /* ---------- ③ 내 예약 확인 & 취소 ---------- */
+      async function lookupMyReservations(e) {
+        if (e) e.preventDefault();
+        const studentId = buildStudentId($('myGrade').value, $('myClass').value, $('myNumber').value);
+        const studentName = $('myStudentName').value.trim();
+        const container = $('myReservationsResult');
+
+        try {
+          const list = await callApi('getMyReservations', [studentId, studentName], { loadingText: '조회 중...' });
+          if (!list?.length) {
+            container.innerHTML = '<div class="empty-state">예약 내역이 없습니다.</div>';
+            return;
+          }
+          container.innerHTML = `<div class="res-list">${list.map(r => {
+            const extra = [
+              r.rentedAt && `대여: ${r.rentedAt}`,
+              r.returnedAt && `반납: ${r.returnedAt}${r.isLate ? ' (지각)' : ''}`,
+              r.conditionStatus && r.conditionStatus !== '확인대기' && `구성품: ${r.conditionStatus}`,
+              r.adminNote && `메모: ${r.adminNote}`
+            ].filter(Boolean).join(' · ');
+
+            return `
+              <div class="res-item">
+                <div class="res-info">
+                  <h4>${escapeHtml(r.gameName)} <span class="status-pill ${getStatusBadgeClass(r.status)}">${escapeHtml(r.status)}</span></h4>
+                  <div class="res-sub">대여일: <strong>${escapeHtml(r.rentalDate)}</strong>${extra ? ' · ' + escapeHtml(extra) : ''}</div>
+                </div>
+                <div>${r.canCancel ? `<button class="btn btn-danger btn-sm" data-cancel-res="${escapeHtml(r.reservationId)}" data-sid="${escapeHtml(studentId)}" data-sname="${escapeHtml(studentName)}">예약 취소</button>` : ''}</div>
+              </div>`;
+          }).join('')}</div>`;
+        } catch (err) {
+          container.innerHTML = '';
+        }
+      }
+
+      /* ---------- ④ 관리자 기능 ---------- */
+      function showAdminDashboard() {
+        $('adminLoginBox').style.display = 'none';
+        $('adminDashboard').style.display = 'block';
+      }
+
+      const getStaffName = () => $('adminStaffName').value.trim() || '학생회';
+
+      async function refreshAdminAll() {
+        if (!state.isAdmin) return;
+        setLoading(true, '동기화 중...');
+        try {
+          await Promise.all([
+            loadAdminReservations(true),
+            loadAdminRentals(true),
+            loadAdminOverdue(true),
+            reloadGamesData(true),
+            loadAdminScheduleSettings(true)
+          ]);
+        } finally {
+          setLoading(false);
+        }
+      }
+
+      async function loadAdminReservations(silent = false) {
+        try {
+          const rows = await callApi('adminListReservations', [{
+            date: $('admResDate').value,
+            status: $('admResStatus').value,
+            studentQuery: $('admResQuery').value.trim()
+          }, state.adminKey], { silent });
+
+          state.adminReservations = (rows || []).filter(r => r.status !== '취소');
+          $('admResTableBody').innerHTML = state.adminReservations.length
+            ? state.adminReservations.map(r => {
+                const btns = [];
+                if (r.status === '대기') {
+                  btns.push(`<button class="btn btn-success btn-sm" data-res-act="approve" data-id="${r.reservationId}">승인</button>`);
+                  btns.push(`<button class="btn btn-danger btn-sm" data-res-act="reject" data-id="${r.reservationId}">거절</button>`);
+                }
+                if (r.status === '승인' || r.status === '대기') {
+                  btns.push(`<button class="btn btn-primary btn-sm" data-res-act="checkout" data-id="${r.reservationId}">대여 완료</button>`);
+                }
+                if (r.status === '대여중' && r.rentalId) {
+                  btns.push(`<button class="btn btn-secondary btn-sm" data-checkin="${r.rentalId}">반납 완료</button>`);
+                }
+                if (r.status === '거절') {
+                  btns.push(`<button class="btn btn-outline btn-sm" data-res-act="approve" data-id="${r.reservationId}">재승인</button>`);
+                }
+                return `
+                  <tr>
+                    <td><strong>${escapeHtml(r.rentalDate)}</strong></td>
+                    <td>${escapeHtml(r.gameName)}</td>
+                    <td>${escapeHtml(r.studentId)} ${escapeHtml(r.studentName)}</td>
+                    <td><span class="status-pill ${getStatusBadgeClass(r.status)}">${escapeHtml(r.status)}</span></td>
+                    <td style="max-width:150px;color:var(--sub);">${escapeHtml(r.adminNote || '-')}</td>
+                    <td><div class="action-group">${btns.join('') || '-'}</div></td>
+                  </tr>`;
+              }).join('')
+            : '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--sub);">조회된 예약 내역이 없습니다.</td></tr>';
+        } catch (e) {}
+      }
+
+      async function loadAdminRentals(silent = false) {
+        try {
+          state.adminRentals = await callApi('adminListRentals', [{
+            date: $('admRentDate').value,
+            status: $('admRentStatus').value,
+            conditionStatus: $('admCondStatus').value
+          }, state.adminKey], { silent }) || [];
+
+          $('admRentTableBody').innerHTML = state.adminRentals.length
+            ? state.adminRentals.map(r => {
+                const rentBadge = r.status === '반납완료'
+                  ? `<span class="status-pill ${r.isLate ? 'badge-warn' : 'badge-ok'}">반납완료${r.isLate ? '(지각)' : ''}</span>`
+                  : `<span class="status-pill ${r.overdue ? 'badge-no' : 'badge-info'}">${r.overdue ? '미반납(연체)' : '대여중'}</span>`;
+                const condCls = r.conditionStatus === '정상' ? 'badge-ok' : (['분실', '훼손'].includes(r.conditionStatus) ? 'badge-no' : 'badge-gray');
+
+                return `
+                  <tr>
+                    <td>${escapeHtml(r.rentalDate)}</td>
+                    <td><strong>${escapeHtml(r.gameName)}</strong></td>
+                    <td>${escapeHtml(r.studentId)} ${escapeHtml(r.studentName)}</td>
+                    <td style="font-size:0.8rem;">대여: ${escapeHtml(r.rentedAt || '-')}<br/>반납: ${escapeHtml(r.returnedAt || '-')}</td>
+                    <td>${rentBadge}</td>
+                    <td>
+                      <span class="status-pill ${condCls}">${escapeHtml(r.conditionStatus)}</span>
+                      ${r.conditionNote ? `<div style="font-size:0.78rem;color:var(--rose);margin-top:2px;">${escapeHtml(r.conditionNote)}</div>` : ''}
+                    </td>
+                    <td>
+                      <div class="action-group">
+                        ${r.status === '대여중' ? `<button class="btn btn-primary btn-sm" data-checkin="${r.rentalId}">반납 완료</button>` : ''}
+                        <button class="btn btn-outline btn-sm" data-open-cond="${r.rentalId}">구성품 기록</button>
+                      </div>
+                    </td>
+                  </tr>`;
+              }).join('')
+            : '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--sub);">대여 기록이 없습니다.</td></tr>';
+        } catch (e) {}
+      }
+
+      async function loadAdminOverdue(silent = false) {
+        try {
+          state.adminOverdue = await callApi('adminListOverdueRentals', [state.adminKey], { silent }) || [];
+          $('admOverdueTableBody').innerHTML = state.adminOverdue.length
+            ? state.adminOverdue.map(r => `
+                <tr>
+                  <td>${escapeHtml(r.rentalDate)}</td>
+                  <td>${escapeHtml(r.dueAt)}</td>
+                  <td><strong>${escapeHtml(r.gameName)}</strong></td>
+                  <td>${escapeHtml(r.studentId)} ${escapeHtml(r.studentName)}</td>
+                  <td><span class="status-pill ${r.overdue ? 'badge-no' : 'badge-info'}">${r.overdue ? `마감 초과 (${r.overdueMinutes}분)` : '대여 중'}</span></td>
+                  <td><button class="btn btn-primary btn-sm" data-checkin="${r.rentalId}">반납 처리</button></td>
+                </tr>`).join('')
+            : '<tr><td colspan="6" style="text-align:center;padding:24px;color:var(--sub);">미반납 내역이 없습니다.</td></tr>';
+        } catch (e) {}
+      }
+
+      async function reloadGamesData(silent = false) {
+        state.games = await callApi('listGames', [], { silent }) || [];
+        try {
+          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+          if (cached) { cached.games = state.games; localStorage.setItem(CACHE_KEY, JSON.stringify(cached)); }
+        } catch (e) {}
+        renderHome();
+        renderGamesList();
+        renderAdminGamesTable();
+      }
+
+      function renderAdminGamesTable() {
+        $('admGamesTableBody').innerHTML = state.games.length
+          ? state.games.map(g => `
+              <tr>
+                <td><strong>${escapeHtml(g.name)}</strong></td>
+                <td>${g.minPlayers}~${g.maxPlayers}명 / ${g.playTime || 30}분</td>
+                <td>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <button class="btn btn-outline btn-sm" data-stock-id="${g.gameId}" data-stock-qty="${g.quantity - 1}">-</button>
+                    <strong style="min-width:22px;text-align:center;">${g.quantity}</strong>
+                    <button class="btn btn-outline btn-sm" data-stock-id="${g.gameId}" data-stock-qty="${g.quantity + 1}">+</button>
+                  </div>
+                </td>
+                <td><button class="btn btn-sm ${g.available ? 'btn-success' : 'btn-danger'}" data-toggle-avail="${g.gameId}" data-next-avail="${!g.available}">${g.available ? '대여 가능' : '대여 불가'}</button></td>
+                <td>
+                  <div class="action-group">
+                    <button class="btn btn-outline btn-sm" data-edit-game="${g.gameId}">수정</button>
+                    <button class="btn btn-danger btn-sm" data-del-game="${g.gameId}" data-del-name="${escapeHtml(g.name)}">삭제</button>
+                  </div>
+                </td>
+              </tr>`).join('')
+          : '<tr><td colspan="5" style="text-align:center;padding:24px;color:var(--sub);">등록된 게임이 없습니다.</td></tr>';
+      }
+
+      function openGameFormModal(gameId = '') {
+        const g = gameId ? state.games.find(item => item.gameId === gameId) : null;
+        $('gameModalTitle').textContent = g ? '보드게임 수정' : '새 보드게임 등록';
+        $('editGameId').value = g?.gameId || '';
+        $('editGameName').value = g?.name || '';
+        $('editGameDesc').value = g?.description || '';
+        $('editGameImg').value = g?.imageUrl || '';
+        $('editGameMin').value = g?.minPlayers ?? 2;
+        $('editGameMax').value = g?.maxPlayers ?? 4;
+        $('editGameTime').value = g?.playTime ?? 30;
+        $('editGameQty').value = g?.quantity ?? 1;
+        $('editGameAvail').value = String(g ? g.available : true);
+        openModal('gameFormModal');
+      }
+
+      async function loadAdminScheduleSettings(silent = false) {
+        try {
+          const data = await callApi('adminGetScheduleSettings', [state.adminKey], { silent });
+          state.scheduleData = data;
+          state.scheduleHolidaysSet = new Set(data.holidays || []);
+          $('schedOffsetDays').value = String(data.deadlineOffsetDays);
+          $('schedDeadlineTime').value = data.reservationDeadlineTime || '08:35';
+          const allowed = new Set(data.allowedWeekdays || [1, 2, 3, 4, 5]);
+          $$('.sched-wd').forEach(chk => { chk.checked = allowed.has(Number(chk.value)); });
+          renderScheduleDatesGrid();
+        } catch (e) {}
+      }
+
+      function renderScheduleDatesGrid() {
+        if (!state.scheduleData) return;
+        const allowed = new Set($$('.sched-wd').filter(c => c.checked).map(c => Number(c.value)));
+        $('schedDatesGrid').innerHTML = (state.scheduleData.previewDates || []).map(d => {
+          const isOpen = allowed.has(d.weekdayNum) && !state.scheduleHolidaysSet.has(d.date);
+          return `<div class="schedule-date-chip ${isOpen ? 'open' : 'closed'}" data-toggle-hol="${d.date}"><span>${d.date.slice(5)} (${d.weekday})</span><span>${isOpen ? '가능' : '불가'}</span></div>`;
+        }).join('');
+      }
+
+      /* ---------- 중앙 이벤트 바인딩 (이벤트 위임) ---------- */
+      document.addEventListener('DOMContentLoaded', () => {
+        initApp();
+
+        // 네비게이션 및 탭 전환
+        document.body.addEventListener('click', async (e) => {
+          const tabEl = e.target.closest('[data-tab]');
+          if (tabEl) return switchTab(tabEl.dataset.tab);
+
+          const closeEl = e.target.closest('[data-close]');
+          if (closeEl) return closeModal(closeEl.dataset.close);
+
+          if (e.target.classList.contains('modal-backdrop')) return closeModal(e.target.id);
+
+          // 보드게임 카드 클릭 -> 달력 모달 열기
+          const gameCard = e.target.closest('[data-game-id]');
+          if (gameCard) return openGameReserveModal(gameCard.dataset.gameId);
+
+          // 모달 달력 월 이동 및 날짜 선택
+          const calMove = e.target.closest('[data-cal-move]');
+          if (calMove) {
+            state.modalCalMonth += Number(calMove.dataset.calMove);
+            if (state.modalCalMonth < 0) { state.modalCalMonth = 11; state.modalCalYear--; }
+            else if (state.modalCalMonth > 11) { state.modalCalMonth = 0; state.modalCalYear++; }
+            return renderModalCalendar();
+          }
+
+          const calDate = e.target.closest('[data-cal-date]');
+          if (calDate) {
+            state.modalSelectedDate = calDate.dataset.calDate;
+            renderModalCalendar();
+            const info = state.modalCalDays.find(d => d.date === state.modalSelectedDate);
+            $('modalDateStatusText').textContent = info
+              ? `선택일: ${info.date} (${info.weekday}) · 잔여 ${info.remaining}개 · 마감 ${info.deadlineAt}`
+              : `선택일: ${state.modalSelectedDate}`;
+            return updateModalSubmitBtn();
+          }
+
+          // 내 예약 취소
+          const cancelBtn = e.target.closest('[data-cancel-res]');
+          if (cancelBtn) {
+            if (!confirm('예약을 취소하시겠습니까?')) return;
+            await callApi('cancelReservation', [cancelBtn.dataset.cancelRes, cancelBtn.dataset.sid, cancelBtn.dataset.sname], { loadingText: '취소 처리 중...' });
+            alert('취소되었습니다.');
+            return lookupMyReservations();
+          }
+
+          // 관리자 서브탭
+          const subBtn = e.target.closest('[data-sub]');
+          if (subBtn) {
+            const sub = subBtn.dataset.sub;
+            $$('.subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.sub === sub));
+            $$('.admin-sub').forEach(el => { el.style.display = el.id === `admin-sub-${sub}` ? 'block' : 'none'; });
+            if (sub === 'schedule' && !state.scheduleData) loadAdminScheduleSettings();
+            return;
+          }
+
+          // 관리자 예약 상태 변경
+          const resAct = e.target.closest('[data-res-act]');
+          if (resAct) {
+            const { resAct: act, id } = resAct.dataset;
+            if (act === 'approve') {
+              await callApi('adminUpdateReservationStatus', [id, '승인', '', state.adminKey], { loadingText: '승인 중...' });
+              return loadAdminReservations();
+            }
+            if (act === 'reject') {
+              const reason = prompt('거절 사유 (생략 가능):', '');
+              if (reason === null) return;
+              await callApi('adminUpdateReservationStatus', [id, '거절', reason, state.adminKey], { loadingText: '거절 중...' });
+              return loadAdminReservations();
+            }
+            if (act === 'checkout') {
+              if (!confirm('대여 완료 처리할까요?')) return;
+              await callApi('adminCheckOut', [id, getStaffName(), state.adminKey], { loadingText: '대여 처리 중...' });
+              return refreshAdminAll();
+            }
+          }
+
+          // 반납 처리
+          const checkinBtn = e.target.closest('[data-checkin]');
+          if (checkinBtn) {
+            if (!confirm('반납 완료 처리할까요?')) return;
+            await callApi('adminCheckIn', [checkinBtn.dataset.checkin, getStaffName(), state.adminKey], { loadingText: '반납 처리 중...' });
+            return refreshAdminAll();
+          }
+
+          // 구성품 기록 모달 열기
+          const condBtn = e.target.closest('[data-open-cond]');
+          if (condBtn) {
+            const r = state.adminRentals.find(item => item.rentalId === condBtn.dataset.openCond);
+            if (!r) return;
+            $('condRentalId').value = r.rentalId;
+            $('condTargetInfo').textContent = `${r.rentalDate} · ${r.gameName} (${r.studentId} ${r.studentName})`;
+            $('condStatusSelect').value = r.conditionStatus || '정상';
+            $('condNoteInput').value = r.conditionNote || '';
+            return openModal('condModal');
+          }
+
+          // 관리자 게임 재고/상태/수정/삭제
+          const stockBtn = e.target.closest('[data-stock-id]');
+          if (stockBtn) {
+            const qty = Number(stockBtn.dataset.stockQty);
+            if (qty < 0) return;
+            await callApi('adminSetStock', [stockBtn.dataset.stockId, qty, state.adminKey], { loadingText: '수량 변경 중...' });
+            return reloadGamesData();
+          }
+
+          const availBtn = e.target.closest('[data-toggle-avail]');
+          if (availBtn) {
+            await callApi('adminSetGameAvailability', [availBtn.dataset.toggleAvail, availBtn.dataset.nextAvail === 'true', state.adminKey], { loadingText: '상태 변경 중...' });
+            return reloadGamesData();
+          }
+
+          const editBtn = e.target.closest('[data-edit-game]');
+          if (editBtn) return openGameFormModal(editBtn.dataset.editGame);
+
+          const delBtn = e.target.closest('[data-del-game]');
+          if (delBtn) {
+            if (!confirm(`'${delBtn.dataset.delName}' 게임을 삭제할까요?`)) return;
+            await callApi('adminDeleteGame', [delBtn.dataset.delGame, state.adminKey], { loadingText: '삭제 중...' });
+            return reloadGamesData();
+          }
+
+          // 관리자 날짜 개방/차단 토글
+          const holChip = e.target.closest('[data-toggle-hol]');
+          if (holChip) {
+            const d = holChip.dataset.toggleHol;
+            state.scheduleHolidaysSet.has(d) ? state.scheduleHolidaysSet.delete(d) : state.scheduleHolidaysSet.add(d);
+            return renderScheduleDatesGrid();
+          }
+        });
+
+        // 입력 및 필터 이벤트
+        $('gameSearchInput').addEventListener('input', renderGamesList);
+        $('gamePlayersFilter').addEventListener('change', renderGamesList);
+        $('gameAvailFilter').addEventListener('change', renderGamesList);
+        $('modalGrade').addEventListener('change', () => updateClassOptions('modalGrade', 'modalClass'));
+        $('myGrade').addEventListener('change', () => updateClassOptions('myGrade', 'myClass'));
+        $('modalChecklistBox').addEventListener('change', updateModalSubmitBtn);
+        $('modalReserveForm').addEventListener('submit', submitModalReservation);
+        $('myLookupForm').addEventListener('submit', lookupMyReservations);
+
+        // 관리자 로그인/로그아웃/필터/저장
+        $('adminLoginForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const pass = $('adminPassInput').value.trim();
+          const errBox = $('adminLoginError');
+          errBox.style.display = 'none';
+          try {
+            const res = await callApi('checkAdmin', [pass], { loadingText: '인증 중...', suppressGlobalError: true });
+            if (!res?.isAdmin) { errBox.textContent = '⚠️ 관리자 비밀번호가 올바르지 않습니다.'; errBox.style.display = 'block'; return; }
+            state.adminKey = pass;
+            state.isAdmin = true;
+            sessionStorage.setItem('bg_admin_key', pass);
+            $('adminPassInput').value = '';
+            showAdminDashboard();
+            await refreshAdminAll();
+          } catch (err) {
+            errBox.textContent = '⚠️ ' + (err.message || '인증 오류');
+            errBox.style.display = 'block';
+          }
+        });
+
+        $('btnAdminRefresh').addEventListener('click', refreshAdminAll);
+        $('btnAdminLogout').addEventListener('click', () => {
+          state.adminKey = '';
+          state.isAdmin = false;
+          sessionStorage.removeItem('bg_admin_key');
+          $('adminDashboard').style.display = 'none';
+          $('adminLoginBox').style.display = 'block';
+        });
+
+        ['admResDate', 'admResStatus'].forEach(id => $(id).addEventListener('change', () => loadAdminReservations()));
+        $('admResQuery').addEventListener('input', () => loadAdminReservations());
+        $('btnResetResFilter').addEventListener('click', () => {
+          ['admResDate', 'admResStatus', 'admResQuery'].forEach(id => { $(id).value = ''; });
+          loadAdminReservations();
+        });
+
+        ['admRentDate', 'admRentStatus', 'admCondStatus'].forEach(id => $(id).addEventListener('change', () => loadAdminRentals()));
+        $('btnResetRentFilter').addEventListener('click', () => {
+          ['admRentDate', 'admRentStatus', 'admCondStatus'].forEach(id => { $(id).value = ''; });
+          loadAdminRentals();
+        });
+
+        $('btnOpenNewGame').addEventListener('click', () => openGameFormModal());
+        $('adminGameForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await callApi('adminSaveGame', [{
+            gameId: $('editGameId').value || undefined,
+            name: $('editGameName').value.trim(),
+            description: $('editGameDesc').value.trim(),
+            imageUrl: $('editGameImg').value.trim(),
+            minPlayers: Number($('editGameMin').value),
+            maxPlayers: Number($('editGameMax').value),
+            playTime: Number($('editGameTime').value),
+            quantity: Number($('editGameQty').value),
+            available: $('editGameAvail').value === 'true'
+          }, state.adminKey], { loadingText: '저장 중...' });
+          closeModal('gameFormModal');
+          await reloadGamesData();
+        });
+
+        $('adminCondForm').addEventListener('submit', async (e) => {
+          e.preventDefault();
+          await callApi('adminCheckCondition', [
+            $('condRentalId').value, $('condStatusSelect').value, $('condNoteInput').value.trim(), getStaffName(), state.adminKey
+          ], { loadingText: '저장 중...' });
+          closeModal('condModal');
+          await loadAdminRentals();
+        });
+
+        $('schedWeekdaysBox').addEventListener('change', renderScheduleDatesGrid);
+        $('btnSaveSchedule').addEventListener('click', async () => {
+          await callApi('adminSaveScheduleSettings', [{
+            deadlineOffsetDays: Number($('schedOffsetDays').value),
+            reservationDeadlineTime: $('schedDeadlineTime').value,
+            allowedWeekdays: $$('.sched-wd').filter(c => c.checked).map(c => Number(c.value)),
+            holidays: [...state.scheduleHolidaysSet]
+          }, state.adminKey], { loadingText: '저장 중...' });
+          alert('예약 날짜 설정이 저장되었습니다.');
+          localStorage.removeItem(CACHE_KEY);
+          await Promise.all([loadAdminScheduleSettings(true), initApp()]);
+        });
+      });
+    })();
   </script>
 </body>
 </html>
