@@ -110,7 +110,8 @@
 
     .nav-btn:hover { background: var(--primary-light); color: var(--primary); }
     .nav-btn.active { background: var(--primary); color: #fff; }
-    .nav-btn.admin-tab { color: var(--secondary); }
+    .nav-btn.admin-tab { color: var(--secondary); display: none; }
+    .nav-btn.admin-tab.unlocked { display: inline-flex; }
     .nav-btn.admin-tab.active { background: var(--secondary); color: #fff; }
     .nav-btn.help-btn {
       background: var(--primary-light);
@@ -421,17 +422,8 @@
       border-radius: var(--r-sm);
       border: 1px solid var(--border);
     }
-    .time-setting-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .time-setting-inputs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .time-setting-title { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .time-setting-inputs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .weekday-checks { display: flex; flex-wrap: wrap; gap: 8px; }
     .weekday-chip { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
@@ -496,7 +488,55 @@
     .modal-close { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--sub); }
 
     .empty-state { text-align: center; padding: 36px 20px; color: var(--sub); background: var(--surface); border-radius: var(--r-md); border: 1px dashed var(--border); }
-    footer { text-align: center; padding: 18px; font-size: 0.8rem; color: var(--sub); border-top: 1px solid var(--border); background: var(--surface); }
+
+    /* 푸터 및 숨김 관리자 트리거 */
+    footer {
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.8rem;
+      color: var(--sub);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .secret-admin-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 5px 12px;
+      color: var(--sub);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .secret-admin-trigger:hover {
+      background: var(--bg);
+      border-color: var(--border);
+    }
+    .secret-admin-trigger:active {
+      transform: scale(0.97);
+    }
+    .school-mark-img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .school-mark-svg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
 
     @media (max-width: 640px) {
       .header-inner { padding: 12px 14px; }
@@ -522,7 +562,8 @@
         <button class="nav-btn active" data-tab="home">홈</button>
         <button class="nav-btn" data-tab="games">보드게임 목록</button>
         <button class="nav-btn" data-tab="my">예약 확인</button>
-        <button class="nav-btn admin-tab" data-tab="admin">관리자</button>
+        <!-- 기본적으로 숨겨져 있으며 하단 학교 마크 버튼을 5번 누르면 나타남 -->
+        <button class="nav-btn admin-tab" id="navAdminBtn" data-tab="admin">관리자</button>
         <button type="button" class="nav-btn help-btn" id="btnOpenHelp">❓ 도움말</button>
       </nav>
     </div>
@@ -975,13 +1016,28 @@
     </div>
   </div>
 
-  <footer><span id="footerSchoolName">우리 학교 보드게임 대여소</span></footer>
+  <footer>
+    <span id="footerSchoolName">우리 학교 보드게임 대여소</span>
+    <button type="button" id="secretAdminTrigger" class="secret-admin-trigger" aria-label="인천동수중학교 학생자치회">
+      <img id="schoolMarkImg" class="school-mark-img" alt="인천동수중학교" style="display:none;" />
+      <svg id="schoolMarkSvg" class="school-mark-svg" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" fill="#283593" />
+        <circle cx="50" cy="50" r="35" fill="#b3e5fc" />
+        <path d="M29 29 H71 V41 H43 V59 H71 V71 H29 Z" fill="#283593" />
+        <polygon points="62,58 72,72 52,72" fill="#ffd54f" />
+      </svg>
+      <span>인천동수중학교 학생자치회</span>
+    </button>
+  </footer>
 
   <script>
     (() => {
       const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbyr8uclMl0Wfg0VqCeTW0fSN2acEYxhg3yrUGXSkITnqn78jyY836Mbr3leNBRCv9No1g/exec';
       const CACHE_KEY = 'bg_initial_cache_v7';
       const MAX_CLASS_BY_GRADE = { '1': 5, '2': 6, '3': 7 };
+
+      // 실제 학교 마크 이미지 주소(URL 또는 같은 폴더 파일명)를 넣으면 SVG 대신 해당 이미지가 표시됩니다.
+      const SCHOOL_MARK_URL = '';
 
       const $ = (id) => document.getElementById(id);
       const $$ = (sel) => [...document.querySelectorAll(sel)];
@@ -999,12 +1055,23 @@
         modalSelectedDate: '',
         adminKey: sessionStorage.getItem('bg_admin_key') || '',
         isAdmin: false,
+        adminUnlocked: sessionStorage.getItem('bg_admin_unlocked') === '1',
+        secretClicks: 0,
+        secretTimer: null,
         adminUnifiedList: [],
         scheduleData: null,
         scheduleHolidaysSet: new Set(),
         schedCalYear: new Date().getFullYear(),
         schedCalMonth: new Date().getMonth()
       };
+
+      /* ---------- 숨김 관리자 버튼 제어 ---------- */
+      function setAdminButtonVisible(visible) {
+        state.adminUnlocked = !!visible;
+        $('navAdminBtn').classList.toggle('unlocked', !!visible);
+        if (visible) sessionStorage.setItem('bg_admin_unlocked', '1');
+        else sessionStorage.removeItem('bg_admin_unlocked');
+      }
 
       /* ---------- 로딩 & API 통신 ---------- */
       let loadingCount = 0;
@@ -1075,6 +1142,7 @@
 
       /* ---------- 초기화 & 탭 전환 ---------- */
       function switchTab(tabName) {
+        if (tabName === 'admin' && !state.adminUnlocked) return;
         $$('.nav-btn[data-tab]').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabName));
         $$('.section').forEach(sec => sec.classList.toggle('active', sec.id === `sec-${tabName}`));
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1100,7 +1168,6 @@
         $('mChkReturn').textContent = c.returnDeadlineTime;
         $('mChkLocation').textContent = loc;
 
-        // 도움말 모달에도 설정 시간/장소 반영
         $('helpDeadlineText').textContent = `${offsetLabel} ${c.reservationDeadlineTime}`;
         $('helpRentalStartText').textContent = c.rentalStartTime;
         $('helpReturnDeadlineText').textContent = c.returnDeadlineTime;
@@ -1114,6 +1181,21 @@
         </div>`;
 
       async function initApp() {
+        if (SCHOOL_MARK_URL) {
+          const img = $('schoolMarkImg');
+          img.src = SCHOOL_MARK_URL;
+          img.onload = () => {
+            img.style.display = 'block';
+            $('schoolMarkSvg').style.display = 'none';
+          };
+          img.onerror = () => {
+            img.style.display = 'none';
+            $('schoolMarkSvg').style.display = 'block';
+          };
+        }
+
+        if (state.adminUnlocked) setAdminButtonVisible(true);
+
         state.isGamesLoading = true;
         $('homeGamesGrid').innerHTML = GAMES_LOADING_HTML;
         $('gamesListGrid').innerHTML = GAMES_LOADING_HTML;
@@ -1157,8 +1239,14 @@
           if (state.adminKey) {
             callApi('checkAdmin', [state.adminKey], { silent: true, suppressGlobalError: true })
               .then(chk => {
-                if (chk?.isAdmin) { state.isAdmin = true; showAdminDashboard(); }
-                else { state.adminKey = ''; sessionStorage.removeItem('bg_admin_key'); }
+                if (chk?.isAdmin) {
+                  state.isAdmin = true;
+                  setAdminButtonVisible(true);
+                  showAdminDashboard();
+                } else {
+                  state.adminKey = '';
+                  sessionStorage.removeItem('bg_admin_key');
+                }
               })
               .catch(() => { state.adminKey = ''; sessionStorage.removeItem('bg_admin_key'); });
           }
@@ -1593,6 +1681,20 @@
 
         $('btnOpenHelp').addEventListener('click', () => openModal('helpModal'));
 
+        // 하단 "인천동수중학교 학생자치회" 버튼 5회 연속 클릭 시 관리자 버튼 활성화
+        $('secretAdminTrigger').addEventListener('click', () => {
+          state.secretClicks += 1;
+          clearTimeout(state.secretTimer);
+          state.secretTimer = setTimeout(() => { state.secretClicks = 0; }, 3000);
+
+          if (state.secretClicks >= 5) {
+            state.secretClicks = 0;
+            clearTimeout(state.secretTimer);
+            setAdminButtonVisible(true);
+            alert('관리자 메뉴가 활성화되었습니다.');
+          }
+        });
+
         document.body.addEventListener('click', async (e) => {
           const tabEl = e.target.closest('[data-tab]');
           if (tabEl) return switchTab(tabEl.dataset.tab);
@@ -1704,7 +1806,6 @@
           }
         });
 
-        // 통합 관리 화면에서 상태 드롭다운 자유 변경
         document.body.addEventListener('change', async (e) => {
           const statusSel = e.target.closest('[data-status-change]');
           if (statusSel) {
@@ -1754,8 +1855,10 @@
           state.adminKey = '';
           state.isAdmin = false;
           sessionStorage.removeItem('bg_admin_key');
+          setAdminButtonVisible(false);
           $('adminDashboard').style.display = 'none';
           $('adminLoginBox').style.display = 'block';
+          switchTab('home');
         });
 
         ['admResDate', 'admResStatus', 'admCondStatus'].forEach(id => $(id).addEventListener('change', () => loadAdminUnifiedList()));
